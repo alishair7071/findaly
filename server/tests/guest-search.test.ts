@@ -157,8 +157,8 @@ it('finds proven customers for a guest', async () => {
 
   // One broken source is reported and does not stop the others.
   expect(run.steps.find((s: { key: string }) => s.key === 'complaint').status).toBe('failed');
-  const { getRun } = await import('../src/pipeline/run.js');
-  const notes = getRun(id)?.notes.join(' ');
+  const { getLiveRun } = await import('../src/database/liveRuns.js');
+  const notes = (await getLiveRun(id))?.notes.join(' ');
   expect(notes).toContain('Reddit is not available');
   expect(notes).toContain('1 dropped');
   // Costs are for us, not for the founder.
@@ -219,7 +219,7 @@ it('stops a search when the founder asks', async () => {
   const { newRun, startRun, stopRun } = await import('../src/pipeline/run.js');
   const run = newRun({ website: 'https://olostep.com', details: null }, null);
   await startRun(run);
-  stopRun(run);
+  await stopRun(run);
   await new Promise((done) => setTimeout(done, 100));
   expect(run).toMatchObject({ status: 'failed', error: 'You stopped this search.', customers: [] });
 });

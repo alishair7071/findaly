@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "regions": ["sin1"],
+  "functions": {
+    "src/app.ts": { "maxDuration": 300, "includeFiles": "demo/**" }
+  }
+}

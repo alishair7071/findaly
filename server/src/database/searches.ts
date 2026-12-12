@@ -1,6 +1,7 @@
 import { rank } from '../pipeline/mergeLeads.js';
 import type { Competitor, Customer, Details, Proof, Run, Step } from '../types.js';
 import { check, db } from './client.js';
+import { INTERRUPTED, isStuck } from './liveRuns.js';
 
 export async function createSearch(run: Run): Promise<void> {
   const product = check(
@@ -20,15 +21,6 @@ export async function createSearch(run: Run): Promise<void> {
       steps: run.steps,
       created_at: run.createdAt,
     }),
-  );
-}
-
-export async function saveProgress(run: Run): Promise<void> {
-  check(
-    await db()
-      .from('searches')
-      .update({ status: run.status, plan: run.plan, steps: run.steps, notes: run.notes, usage: run.usage })
-      .eq('id', run.id),
   );
 }
 
@@ -158,12 +150,8 @@ export async function saveDecision(customer: Customer, founderId: string): Promi
   check(await db().from('customers').update(changes).eq('id', customer.id).eq('founder_id', founderId));
 }
 
-/** A search stops for good when the server restarts. After this long, say so. */
-const STUCK_AFTER = 15 * 60_000;
-const INTERRUPTED = 'This search was interrupted. Please start it again.';
-
 const statusOf = (row: Record<string, any>): Run['status'] =>
-  row.status === 'running' && Date.now() - Date.parse(row.created_at) > STUCK_AFTER ? 'failed' : row.status;
+  isStuck(row.status, row.created_at) ? 'failed' : row.status;
 
 /** Loads a saved search. Always filtered by founder, because this client skips the row rules. */
 export async function loadRun(id: string, founderId: string): Promise<Run | null> {

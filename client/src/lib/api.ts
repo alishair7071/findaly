@@ -16,6 +16,9 @@ export async function connect(): Promise<void> {
     .catch(() => false);
 }
 
+/** Online the API has its own address. Locally Vite passes /api on to the server. */
+const SERVER: string = import.meta.env.VITE_API_URL ?? '';
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -29,7 +32,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   const session = supabase ? (await supabase.auth.getSession()).data.session : null;
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${SERVER}/api${path}`, {
       method,
       headers: {
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),

@@ -97,7 +97,7 @@ export interface SearchSummary {
   website: string | null;
   details: Details | null;
   error: string | null;
-  /** True when it was run without login. It disappears after about 3 hours. */
+  /** True when it was run without login. It disappears after one day. */
   guest?: boolean;
   customers: number;
   drafts: number;

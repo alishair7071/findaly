@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { getProfile } from '../database/founders.js';
+import { saveGuestChange } from '../database/liveRuns.js';
 import { listMessages, saveMessage, saveStatus, saveText } from '../database/messages.js';
 import { requireFounder } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errors.js';
@@ -44,8 +45,9 @@ messageRoutes.post<Params>('/', writing, async (req, res) => {
   }
   // The demo is shared by everyone, so nothing is stored there.
   if (!isDemo(run)) {
-    if (run.founderId) await saveMessage(customer.id, run.founderId, message);
     customer.message = message;
+    if (run.founderId) await saveMessage(customer.id, run.founderId, message);
+    else await saveGuestChange(run);
   }
   res.json(message);
 });
@@ -61,6 +63,7 @@ messageRoutes.put<Params>('/', async (req, res) => {
     if (!customer.message) throw new HttpError(404, 'This message was not found.');
     Object.assign(customer.message, changes);
     if (run.founderId) await saveText(customer.id, run.founderId, customer.message);
+    else await saveGuestChange(run);
   }
   res.json({ ok: true });
 });
@@ -74,6 +77,7 @@ messageRoutes.patch<Params>('/', async (req, res) => {
     if (!customer.message) throw new HttpError(404, 'This message was not found.');
     customer.message.status = status;
     if (run.founderId) await saveStatus(customer.id, run.founderId, status);
+    else await saveGuestChange(run);
   }
   res.json({ ok: true });
 });

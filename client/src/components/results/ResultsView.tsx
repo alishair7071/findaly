@@ -66,7 +66,7 @@ export function ResultsView({ run, setRun, error, change, onSave }: Props) {
 
         {editable && !run.saved && kept.length > 0 && (
           <div className="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <p>These customers are not saved. They disappear after about 3 hours.</p>
+            <p>These customers are not saved. They disappear after one day.</p>
             <button type="button" className="btn" onClick={onSave}>
               Save my customers
             </button>

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "Findaly API: finds customers on the live web with Olostep and proves each one.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -19,6 +21,7 @@
     "@ai-sdk/groq": "^4.0.95",
     "@ai-sdk/openai": "^4.0.134",
     "@supabase/supabase-js": "^2.120.0",
+    "@vercel/functions": "^4.0.0",
     "ai": "^7.1.5",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

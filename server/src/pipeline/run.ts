@@ -1,5 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import { createSearch, saveProgress, saveResults } from '../database/searches.js';
+import { setTimeout as wait } from 'node:timers/promises';
+import { waitUntil } from '@vercel/functions';
+import { addLiveRun, removeLiveRun, saveWhileRunning, stopLiveRun } from '../database/liveRuns.js';
+import { createSearch, saveResults } from '../database/searches.js';
 import { addCredits } from '../database/usage.js';
 import { SEARCH_CREDITS, Web } from '../services/olostep.js';
 import type { FoundCompetitor, Item, Lead, Product, Run, SourceResult, Start } from '../types.js';
@@ -17,33 +20,27 @@ import { joinResults } from './sources/shared.js';
 import { webSearch } from './sources/webSearch.js';
 import { understandProduct } from './understandProduct.js';
 
-/** Runs kept in memory. Guest runs live only here and disappear after KEEP_FOR. */
-const runs = new Map<string, Run>();
-const KEEP_FOR = 3 * 60 * 60_000;
-const MAX_RUNS = 300;
-
-export const getRun = (id: string) => runs.get(id);
-export const forgetRun = (id: string) => runs.delete(id);
-
-/** Runs the founder stopped. Work that has already started finishes, and nothing new begins. */
-const stopped = new WeakSet<Run>();
 const STOPPED = 'You stopped this search.';
 
-export function stopRun(run: Run): void {
-  stopped.add(run);
+/** The server that does the work may be another one. It notices when it saves its next step. */
+export async function stopRun(run: Run): Promise<void> {
   run.status = 'failed';
   run.error = STOPPED;
+  await stopLiveRun(run);
 }
 
 /** A guest may try again after our mistake, but not after stopping the search themselves. */
-export const wentWrong = (run: Run) => run.status === 'failed' && !stopped.has(run);
+export const wentWrong = ({ status, error }: Pick<Run, 'status' | 'error'>) => status === 'failed' && error !== STOPPED;
 
-function continueOnly(run: Run): void {
-  if (stopped.has(run)) throw new Error(STOPPED);
+/** Saves the progress. Ends the work when the founder has stopped the search. */
+async function continueOnly(run: Run): Promise<void> {
+  const isRunning = await saveWhileRunning(run).catch((error: unknown) => {
+    // One missed save must not end a search.
+    console.error('Progress not saved:', error);
+    return true;
+  });
+  if (!isRunning) throw new Error(STOPPED);
 }
-
-export const isRunning = (owner: (run: Run) => boolean) =>
-  [...runs.values()].some((run) => run.status === 'running' && owner(run));
 
 const STEPS: [key: string, label: string][] = [
   ['product', 'Understand the product'],
@@ -77,19 +74,16 @@ export function newRun(start: Start, founderId: string | null): Run {
 }
 
 /** Registers the run and works in the background. The page asks for progress. */
-export async function startRun(run: Run): Promise<void> {
-  forgetOldRuns();
-  runs.set(run.id, run);
-  try {
-    if (run.founderId) await createSearch(run);
-  } catch (error) {
-    runs.delete(run.id);
-    throw error;
-  }
-  void work(run);
+export async function startRun(run: Run, guest: string | null = null): Promise<void> {
+  if (run.founderId) await createSearch(run);
+  await addLiveRun(run, guest);
+  // Vercel stops a server after its answer, unless it knows that work is left.
+  waitUntil(work(run));
 }
 
 async function work(run: Run): Promise<void> {
+  const startedAt = Date.now();
+  const left = () => TIME_LIMIT - (Date.now() - startedAt);
   const web = new Web();
   run.usage.web = web.usage;
   const llm = run.usage.llm;
@@ -142,38 +136,52 @@ async function work(run: Run): Promise<void> {
       return [null, `${openCustomers(run).length} left`];
     });
 
-    await step(run, 'research', async () => {
-      await researchUntilEnough(run, product, web);
+    const research = async () => {
+      await researchUntilEnough(run, product, web, left);
       // Too few good customers: the agent searches again from other angles, once.
       const queries = [...plan.customerQueries.slice(FIRST_SEARCHES), ...plan.backupQueries].slice(0, searchesLeft(web));
-      if (kept(run).length < ENOUGH && queries.length > 0) {
+      if (kept(run).length < ENOUGH && queries.length > 0 && left() > AGAIN_NEEDS) {
         run.notes.push(`Only ${kept(run).length} good customers at first, so Findaly searched again from other angles.`);
         try {
           const more = await webSearch(queries, web, notBuyers);
           await addCustomers(run, product, more.leads, more.items);
           await filterCustomers(run.customers, product, llm);
-          await researchUntilEnough(run, product, web);
+          await researchUntilEnough(run, product, web, left);
         } catch (error) {
           run.notes.push(`The second search stopped early: ${messageOf(error)}`);
         }
       }
-      return [null, `${count(kept(run).length, 'good customer')}`];
+    };
+    await step(run, 'research', async () => {
+      // When the time is up, the founder gets what is checked by then.
+      const timer = new AbortController();
+      await Promise.race([research(), wait(Math.max(0, left()), null, { signal: timer.signal })]).finally(() => timer.abort());
+      return [null, count(kept(run).length, 'good customer')];
     });
-    continueOnly(run);
     run.status = 'done';
   } catch (error) {
     run.status = 'failed';
     run.error = messageOf(error);
-    if (!stopped.has(run)) console.error(`Run ${run.id} failed:`, error);
+    if (wentWrong(run)) console.error(`Run ${run.id} failed:`, error);
   }
-  if (run.founderId) {
-    await saveResults(run).catch((error: unknown) => {
-      run.error ??= 'This search could not be saved to your account.';
-      console.error(`Run ${run.id} was not saved:`, error);
-    });
+  try {
+    if (run.founderId) {
+      await saveResults(run);
+      await removeLiveRun(run.id);
+    } else await saveWhileRunning(run);
+  } catch (error) {
+    console.error(`Run ${run.id} was not saved:`, error);
+    run.error ??= 'This search could not be saved to your account.';
+    await saveWhileRunning(run).catch(() => false);
   }
   await addCredits(web.usage.credits).catch((error: unknown) => console.error('Credits not counted:', error));
 }
+
+/** Vercel ends the work after 5 minutes, so the search finishes before that. */
+const TIME_LIMIT = 260_000;
+/** A second search with its checks takes about this long. One round of research takes less. */
+const AGAIN_NEEDS = 110_000;
+const ROUND_NEEDS = 50_000;
 
 const ENOUGH = 10;
 /** Web searches in the first pass. The others wait until we know that more companies are needed. */
@@ -201,8 +209,8 @@ async function addCustomers(run: Run, product: Product, leads: Lead[], items: It
 }
 
 /** Researches the most promising companies first and stops when there are enough good ones. */
-async function researchUntilEnough(run: Run, product: Product, web: Web): Promise<void> {
-  for (let round = 0; round < RESEARCH_ROUNDS && kept(run).length < ENOUGH; round++) {
+async function researchUntilEnough(run: Run, product: Product, web: Web, left: () => number): Promise<void> {
+  for (let round = 0; round < RESEARCH_ROUNDS && kept(run).length < ENOUGH && left() > ROUND_NEEDS; round++) {
     const next = run.customers
       .filter((customer) => customer.status === 'candidate' && customer.kind === 'company' && !customer.research)
       // Hiring for this work is the strongest sign of need, so those companies never miss their turn.
@@ -210,7 +218,7 @@ async function researchUntilEnough(run: Run, product: Product, web: Web): Promis
       // Without credits to read them, the others stay open instead of being judged unseen.
       .slice(0, Math.min(RESEARCH_AT_ONCE, web.left));
     if (next.length === 0) return;
-    continueOnly(run);
+    await continueOnly(run);
     await researchCustomers(next, product, web, run.usage.llm);
     rank(run.customers);
   }
@@ -219,21 +227,18 @@ async function researchUntilEnough(run: Run, product: Product, web: Web): Promis
 async function step<T>(run: Run, key: string, action: () => Promise<[T, string]>): Promise<T> {
   const current = run.steps.find((candidate) => candidate.key === key);
   if (!current) throw new Error(`Unknown step ${key}`);
-  continueOnly(run);
   current.status = 'running';
+  await continueOnly(run);
   try {
     const [result, detail] = await action();
     current.status = 'done';
     current.detail = detail;
+    await continueOnly(run);
     return result;
   } catch (error) {
     current.status = 'failed';
     current.detail = messageOf(error);
     throw error;
-  } finally {
-    if (run.founderId) {
-      await saveProgress(run).catch((error: unknown) => console.error('Progress not saved:', error));
-    }
   }
 }
 
@@ -246,10 +251,3 @@ export function viewOf(run: Run) {
 const labelOf = (run: Run, key: string) => run.steps.find((candidate) => candidate.key === key)?.label ?? key;
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
-
-function forgetOldRuns(): void {
-  for (const [id, run] of runs) {
-    const old = Date.now() - Date.parse(run.createdAt) > KEEP_FOR;
-    if (run.status !== 'running' && (old || runs.size >= MAX_RUNS)) runs.delete(id);
-  }
-}

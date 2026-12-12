@@ -144,7 +144,12 @@ project, run the SQL files in `server/supabase/migrations` in order, and fill in
 
 **New example:** `npm run save-demo -- yourproduct.com` in `server`.
 
-**Put it online:** [`render.yaml`](render.yaml) sets up the whole app on Render.
+**Put it online:** the app runs as two Vercel projects from this repository.
+
+| Project | Root directory | Environment variables |
+| --- | --- | --- |
+| API | `server` | Everything in `server/.env.example`, with `CLIENT_URL` set to the address of the web app |
+| Web app | `client` | `VITE_API_URL` set to the address of the API |
 
 ## Thanks
 

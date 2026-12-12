@@ -5,11 +5,11 @@ config({ path: fileURLToPath(new URL('../../.env', import.meta.url)), quiet: tru
 
 const text = (name: string, fallback = '') => process.env[name]?.trim() || fallback;
 
-/** Models in the order to try them. Each one has its own free limit at some providers. */
-const models = (name: string, fallback: string) =>
+/** Values separated by commas, such as models in the order to try them. */
+const list = (name: string, fallback = '') =>
   text(name, fallback)
     .split(',')
-    .map((model) => model.trim())
+    .map((item) => item.trim())
     .filter(Boolean);
 
 const number = (name: string, fallback: number) => {
@@ -22,15 +22,14 @@ export const env = {
   port: process.env.NODE_ENV === 'production' ? number('PORT', 8787) : 8787,
   production: process.env.NODE_ENV === 'production',
   olostepKey: text('OLOSTEP_API_KEY'),
-  llmOrder: text('LLM_ORDER', 'gemini,groq,openai,anthropic')
-    .split(',')
-    .map((name) => name.trim().toLowerCase())
-    .filter(Boolean),
+  /** Where the web app runs, when it is not on the same address as this API. */
+  clientUrls: list('CLIENT_URL').map((url) => url.replace(/\/$/, '')),
+  llmOrder: list('LLM_ORDER', 'gemini,groq,openai,anthropic').map((name) => name.toLowerCase()),
   llm: {
-    gemini: { key: text('GEMINI_API_KEY'), models: models('GEMINI_MODEL', 'gemini-4-hydrogen,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite') },
-    groq: { key: text('GROQ_API_KEY'), models: models('GROQ_MODEL', 'openai/gpt-oss-120b,openai/gpt-oss-20b') },
-    openai: { key: text('OPENAI_API_KEY'), models: models('OPENAI_MODEL', 'gpt-6-luna') },
-    anthropic: { key: text('ANTHROPIC_API_KEY'), models: models('ANTHROPIC_MODEL', 'claude-haiku-5-5') },
+    gemini: { key: text('GEMINI_API_KEY'), models: list('GEMINI_MODEL', 'gemini-4-hydrogen,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite') },
+    groq: { key: text('GROQ_API_KEY'), models: list('GROQ_MODEL', 'openai/gpt-oss-120b,openai/gpt-oss-20b') },
+    openai: { key: text('OPENAI_API_KEY'), models: list('OPENAI_MODEL', 'gpt-6-luna') },
+    anthropic: { key: text('ANTHROPIC_API_KEY'), models: list('ANTHROPIC_MODEL', 'claude-haiku-5-5') },
   },
   supabaseUrl: text('SUPABASE_URL'),
   supabasePublishableKey: text('SUPABASE_PUBLISHABLE_KEY'),
