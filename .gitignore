@@ -3,6 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+# Holds only the public address of the API
+!client/.env.production
 .cache/
 *.log
 .claude/

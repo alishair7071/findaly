@@ -149,7 +149,7 @@ project, run the SQL files in `server/supabase/migrations` in order, and fill in
 | Project | Root directory | Environment variables |
 | --- | --- | --- |
 | API | `server` | Everything in `server/.env.example`, with `CLIENT_URL` set to the address of the web app |
-| Web app | `client` | `VITE_API_URL` set to the address of the API |
+| Web app | `client` | None. The address of the API is in `client/.env.production` |
 
 ## Thanks
 
