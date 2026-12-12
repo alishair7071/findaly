@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { ageOf } from '../lib/format';
 import type { Proof } from '../types';
 
 const SOURCE_LABEL = {
@@ -29,14 +30,16 @@ interface Props {
   label: string;
   quote: string;
   url: string;
+  date?: string | null;
   /** In a row of logos only this name is marked. */
   name: string;
 }
 
 /** The exact words, marked like on paper, with the page they came from. */
-export function ProofQuote({ label, quote, url, name }: Props) {
+export function ProofQuote({ label, quote, url, date, name }: Props) {
   const start = isLogoRow(quote) ? quote.toLowerCase().indexOf(name.toLowerCase()) : -1;
   const [from, to] = start === -1 ? [0, quote.length] : [start, start + name.length];
+  const age = ageOf(date);
   return (
     <div className="text-sm">
       <p className="text-soft">
@@ -50,6 +53,7 @@ export function ProofQuote({ label, quote, url, name }: Props) {
           {new URL(url).hostname.replace(/^www\./, '')}
           <ExternalLink className="size-3.5" aria-hidden />
         </a>
+        {age && <span className="font-semibold text-ink">, posted {age}</span>}
       </p>
       <blockquote className="mt-1 text-base leading-relaxed break-words">
         <span className="text-soft">{quote.slice(0, from)}</span>

@@ -95,7 +95,9 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
             <input
               type="email"
               className="field mt-1 text-base font-normal"
-              placeholder="No public email found. Add one yourself."
+              placeholder={
+                customer.research?.contactUrl ? 'No public email. Use their contact page.' : 'No public email found. Add one yourself.'
+              }
               value={message.to ?? ''}
               onChange={(event) => edit({ to: event.target.value })}
               onBlur={save}

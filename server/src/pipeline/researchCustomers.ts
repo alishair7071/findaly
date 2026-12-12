@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { askInParts } from '../services/askInParts.js';
 import type { Web } from '../services/olostep.js';
 import type { Customer, LlmUsage, Product } from '../types.js';
+import { contactPages, realWebsite } from './findContacts.js';
 import { domainOf, findName, mainText, nameKey, plain, publicEmail, realQuote, safeWebsite } from '../utils/text.js';
 
 /** Lowest fit a company needs to reach the founder. */
@@ -34,6 +35,8 @@ interface Page {
   website: string | null;
   text: string;
   email: string | null;
+  team?: string | null;
+  contact?: string | null;
 }
 
 /** Reads each company's own homepage with Olostep, then checks whether it really needs the product. */
@@ -63,7 +66,8 @@ export async function researchCustomers(
       '- Many companies share a name. If the evidence is about trading and the homepage about gates, they are two ' +
       'companies. Then set sameCompany to false, ignore the ' +
       'homepage completely, and judge only by the evidence.\n' +
-      '- A slogan is not proof. The quote must show an activity of the company that needs this product.\n' +
+      '- A slogan is not proof, and neither is an offer, a sign-up line or delivery information. The quote must show an ' +
+      'activity of the company that needs this product. Use null when no passage shows one.\n' +
       '- "why" must name the real use, such as "It tracks hotel rates in 72 countries, so it needs fresh price data". ' +
       'Never say they are unhappy or want to switch unless the evidence says so.\n\n',
     usage,
@@ -84,7 +88,8 @@ async function readHomepage(customer: Customer, web: Web): Promise<Page> {
     const home = await web.tryScrape(website, website === known ? undefined : GUESS_TIMEOUT);
     if (home.length < 200 || !isNamedOn(home, customer.name)) continue;
     const text = (mainText(home) || plain(home)).slice(0, 2500);
-    return { customer, website, text, email: publicEmail(home, domainOf(website)) };
+    const own = realWebsite(home, website, customer.name);
+    return { customer, website: own, text, email: publicEmail(home, domainOf(own)), ...contactPages(home, own) };
   }
   return { customer, website: null, text: '', email: null };
 }
@@ -108,14 +113,26 @@ function isNamedOn(home: string, name: string): boolean {
 
 type Answer = Omit<z.infer<typeof schema>['answers'][number], 'evidenceSays' | 'homepageSays'>;
 
+/** Shop and newsletter lines stand on almost every website, so they prove nothing about this company. */
+const SAYS_NOTHING =
+  /\b(sign(ing)? up|subscribe|newsletter|log ?in|add to cart|checkout|free (shipping|trial|delivery)|discount|\d+% off|download the app|app runterladen|all rights reserved)\b/i;
+
 /** The LLM gives an opinion. Code makes the decision. */
 export function judge(page: Page, answer: Answer): void {
   const { customer } = page;
   const hasPage = page.text !== '' && answer.sameCompany;
-  const quote = hasPage && answer.quote ? realQuote(page.text, answer.quote) : null;
+  const copied = hasPage && answer.quote ? realQuote(page.text, answer.quote) : null;
+  const quote = copied && !SAYS_NOTHING.test(copied) ? copied : null;
   customer.fit = Math.min(10, Math.max(0, answer.fit));
   customer.website = hasPage ? page.website : null;
-  customer.research = { what: answer.what, why: answer.why, quote, email: hasPage ? page.email : null };
+  customer.research = {
+    what: answer.what,
+    why: answer.why,
+    quote,
+    email: hasPage ? page.email : null,
+    teamUrl: hasPage ? page.team : null,
+    contactUrl: hasPage ? page.contact : null,
+  };
 
   // A company found only by web search has shown no sign of need yet, so its own site must prove it.
   const ownDomain = domainOf(customer.website);

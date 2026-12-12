@@ -51,6 +51,8 @@ export interface Proof {
   url: string;
   quote: string;
   competitor: string | null;
+  /** The day it was posted, such as "2026-12-09". Missing when the page does not say it. */
+  date?: string | null;
 }
 
 export interface Lead {
@@ -72,6 +74,17 @@ export interface Research {
   quote: string | null;
   /** Only an address the company publishes itself. Never guessed. */
   email: string | null;
+  /** Pages of its website that may name its people and say how to reach them. */
+  teamUrl?: string | null;
+  contactUrl?: string | null;
+  contact?: Contact | null;
+}
+
+/** Whom to write to. The name and role are copied from `url`, a page of the company itself. */
+export interface Contact {
+  name: string;
+  role: string;
+  url: string;
 }
 
 export interface Customer {
@@ -112,6 +125,7 @@ export interface Item {
   title: string;
   text: string;
   competitor: string | null;
+  date?: string | null;
   /** Links on the page. A list of companies often links to each company's own website. */
   links?: { text: string; url: string }[];
 }

@@ -1,17 +1,18 @@
 import { hostOf } from '../../lib/format';
-import type { Customer, Message, Run } from '../../types';
+import type { Customer, Run } from '../../types';
 import { bestFirst, labelOf, ProofQuote } from '../ProofQuote';
+import { ContactSection } from './ContactSection';
 import { MessageEditor } from './MessageEditor';
 
 interface Props {
   run: Run;
   customer: Customer;
-  onMessage: (message: Message) => void;
+  onChange: (changes: Partial<Customer>) => void;
   /** Without it the search cannot be changed. */
   onRemove: (() => void) | null;
 }
 
-export function CustomerDetails({ run, customer, onMessage, onRemove }: Props) {
+export function CustomerDetails({ run, customer, onChange, onRemove }: Props) {
   const { name, kind, website, research, proofs } = customer;
   const isPerson = kind === 'person';
   const what = research?.what ?? (isPerson && proofs[0] ? `Person on ${hostOf(proofs[0].url)}` : null);
@@ -56,16 +57,19 @@ export function CustomerDetails({ run, customer, onMessage, onRemove }: Props) {
                 label={labelOf(proof)}
                 quote={proof.quote}
                 url={proof.url}
+                date={proof.date}
                 name={name}
               />
             ))}
-          {website && research?.quote && (
+          {website && research?.quote && !proofs.some((proof) => proof.quote.includes(research.quote ?? '')) && (
             <ProofQuote label="On its own website" quote={research.quote} url={website} name={name} />
           )}
         </div>
       </section>
 
-      <MessageEditor searchId={run.id} customer={customer} onChange={onMessage} />
+      <ContactSection searchId={run.id} customer={customer} canLook={!run.demo} onChange={onChange} />
+
+      <MessageEditor searchId={run.id} customer={customer} onChange={(message) => onChange({ message })} />
     </div>
   );
 }

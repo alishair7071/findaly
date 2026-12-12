@@ -1,4 +1,4 @@
-import { hostOf } from '../../lib/format';
+import { ageOf, hostOf } from '../../lib/format';
 import type { Customer, Proof } from '../../types';
 
 export const STATUS = { draft: 'To send', sent: 'Sent', replied: 'Replied' } as const;
@@ -7,10 +7,10 @@ export const STATUS = { draft: 'To send', sent: 'Sent', replied: 'Replied' } as 
 const BEST = 3;
 
 /** In a few words, what shows that this customer needs the product. */
-function signOf({ source, competitor, url }: Proof): string {
+function signOf({ source, competitor, url, date }: Proof): string {
   if (source === 'competitor_customer') return competitor ? `Uses ${competitor}` : 'Uses a competitor';
-  if (source === 'hiring') return 'Hiring now';
-  return source === 'complaint' ? `Wrote on ${hostOf(url)}` : 'What it does fits';
+  if (source === 'hiring') return date ? `Hiring now, posted ${ageOf(date)}` : 'Hiring now';
+  return source === 'complaint' ? `Wrote on ${hostOf(url)} ${ageOf(date)}`.trim() : 'What it does fits';
 }
 
 interface Props {

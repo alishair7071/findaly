@@ -8,6 +8,8 @@ import { companyFromJob } from '../src/pipeline/sources/hiringPosts.js';
 import { judge, likelyWebsites } from '../src/pipeline/researchCustomers.js';
 import { fit } from '../src/services/askInParts.js';
 import { findProblem } from '../src/pipeline/writeMessage.js';
+import { checkContact, contactPages, realWebsite } from '../src/pipeline/findContacts.js';
+import { threadDate } from '../src/pipeline/postDate.js';
 import { isOld } from '../src/pipeline/sources/publicComplaints.js';
 import type { Competitor, Item, Lead, Product, Source } from '../src/types.js';
 import { cleanWebsite, findName, hasQuote, mainText, nameKey, plain, publicEmail, sentenceWith } from '../src/utils/text.js';
@@ -216,6 +218,10 @@ describe('judge', () => {
     // The test proof is at proof.com. When that is its own website, the proof already is its own words.
     expect(check('web', { website: 'https://proof.com' }, { quote: null }).status).toBe('kept');
   });
+  it('does not accept shop lines as proof', () => {
+    const line = 'Sign up to be notified first of new drops';
+    expect(check('web', { text: line }, { quote: line })).toMatchObject({ status: 'rejected', research: { quote: null } });
+  });
   it('never shows a website or email that belongs to another company', () => {
     expect(check('hiring', {}, { sameCompany: false })).toMatchObject({ status: 'kept', website: null, research: { quote: null, email: null } });
   });
@@ -240,6 +246,43 @@ it('skips threads older than a year', () => {
   expect(isOld('https://www.reddit.com/r/SaaS/comments/1dyh1in/x/', '', now)).toBe(true);
   expect(isOld('https://www.reddit.com/r/LocalLLaMA/comments/1jw4yqv/x/', '', now)).toBe(true);
   expect(isOld('https://www.reddit.com/r/aiagents/comments/1txpo28/x/', '', now)).toBe(false);
+});
+
+it('reads the day of a Hacker News post, and not of a reply', () => {
+  const now = Date.parse('2026-12-13T12:00:00Z');
+  const url = 'https://news.ycombinator.com/item?id=12';
+  expect(threadDate(url, '[Ask HN: help](item?id=12) [ann](user?id=ann) [3 days ago](item?id=12) [1 hour ago](item?id=13)', now)).toBe('2026-12-10');
+  expect(threadDate(url, '[ann](user?id=ann) [on Feb 2, 2026](item?id=12)', now)).toBe('2026-02-02');
+  expect(threadDate(url, '[1 hour ago](item?id=123)', now)).toBeNull();
+  expect(threadDate('https://www.reddit.com/r/SaaS/comments/1dyh1in/x/', '[3 days ago](item?id=12)', now)).toBeNull();
+});
+
+describe('contacts', () => {
+  const page = { url: 'https://acme.com/about', text: 'Our team Jane Lee Co-founder & CTO Omar Khan Head of Data. ' + 'x '.repeat(150) + 'Investor Sam Poe' };
+  it('keeps a person only when the name and the role stand together on the page', () => {
+    expect(checkContact([page], 'Jane Lee', 'Co-founder & CTO')).toEqual({ name: 'Jane Lee', role: 'Co-founder & CTO', url: page.url });
+    expect(checkContact([page], 'Sam Poe', 'Head of Data')).toBeNull();
+    expect(checkContact([page], 'Invented Person', 'CEO')).toBeNull();
+    expect(checkContact([page], 'Jane', 'Co-founder & CTO')).toBeNull();
+  });
+  it('reads names in capitals and roles in the plural', () => {
+    const others = { url: 'https://b.com/team', text: 'DAN ELITZER / CO-FOUNDER. Started by co-founders Tamas Kadar and Bence J.' };
+    expect(checkContact([others], 'DAN ELITZER', 'Co-Founder')).toMatchObject({ name: 'Dan Elitzer' });
+    expect(checkContact([others], 'Tamas Kadar', 'co-founder')).toMatchObject({ name: 'Tamas Kadar' });
+  });
+  it('follows a short address to the one the company really uses', () => {
+    const home = '[a](https://www.retellai.com/a) [b](https://www.retellai.com/b) [c](https://docs.retellai.com/) [d](/d) [e](https://other.com/)';
+    expect(realWebsite(home, 'https://retell.com', 'Retell')).toBe('https://retellai.com');
+    expect(realWebsite('[e](https://other.com/) [d](/d)', 'https://retell.com', 'Retell')).toBe('https://retell.com');
+  });
+  it('finds the team and contact pages of the same website only', () => {
+    const home = '[Us](/about) [Blog](/blog/about-us-now) [Talk](https://www.acme.com/contact) [Other](https://other.com/team)';
+    expect(contactPages(home, 'https://acme.com')).toEqual({ team: 'https://acme.com/about', contact: 'https://www.acme.com/contact' });
+  });
+  it('prefers the published address of that person', () => {
+    expect(publicEmail('hello@acme.com jane@acme.com', 'acme.com', 'Jane Lee')).toBe('jane@acme.com');
+    expect(publicEmail('hello@acme.com', 'acme.com', 'Jane Lee')).toBe('hello@acme.com');
+  });
 });
 
 it('refuses messages with invented numbers or empty placeholders', () => {

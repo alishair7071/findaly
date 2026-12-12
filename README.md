@@ -56,7 +56,7 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
 
 ## How it works
 
-![The seven steps of a search. Green steps get live web data from Olostep](docs/how-it-works.png)
+![The main steps of a search. Green steps get live web data from Olostep](docs/how-it-works.png)
 
 1. **Understand the product.** Findaly reads the founder's website. An LLM writes a summary and decides what to search for.
    With only a name, Findaly finds the website and asks "Is this your website?" A product without a website can be
@@ -75,15 +75,18 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
 4. **Clean the list.** Code joins repeats and removes competitors and existing customers. An LLM removes famous giants and
    companies with no clear need. Every removed name keeps its reason, and the founder can put it back.
 5. **Research the best ones.** Findaly reads each company's own website to see what it does and what it would use the
-   product for. With fewer than 10 good companies, it searches once more from other angles, if time and credits allow.
+   product for. Some places are always kept for the small, new companies that only the web search finds. With fewer than 10 good companies, it searches once more from other angles, if time and credits allow.
 6. **Rank them.** Fixed points, so the order can always be explained: hiring 40, uses a competitor 30, public complaint 25,
    web search 10. A second source adds 30, and the fit adds up to 50.
-7. **Write the message,** only when the founder clicks. Companies get an email, and people who asked in public get a reply.
+7. **Find who to contact.** Findaly reads the company's team and contact pages for the right person, their role and a public
+   email. If the website names nobody, Olostep searches for the founder. The name always links to the page it came from.
+8. **Write the message,** only when the founder clicks. Companies get an email, and people who asked in public get a reply.
    The founder edits it and sends it from their own Gmail. **Findaly never sends anything by itself.**
 
 ## Where Olostep is used
 
-**Olostep is the only source of web data in Findaly.** Without it, the app has nothing to read. Two endpoints do the work:
+**Olostep finds and reads every web page in Findaly.** Without it, the app has nothing to read. (One small exception: the
+day a job was posted comes from the job board's own free public feed, because the job page does not show it.) Two endpoints do the work:
 **Search** finds pages, and **Scrape** turns each page into clean markdown for the LLM.
 
 | Step | Olostep Search | Olostep Scrape | Code |
@@ -96,6 +99,7 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
 | Public complaints | Reddit and Hacker News only | The Hacker News threads | [`publicComplaints.ts`](server/src/pipeline/sources/publicComplaints.ts) |
 | Web search | The kinds of company that buy | "Top 10" style lists that name many companies | [`webSearch.ts`](server/src/pipeline/sources/webSearch.ts) |
 | Research | | Each company's own website | [`researchCustomers.ts`](server/src/pipeline/researchCustomers.ts) |
+| Who to contact | The founder, if the company's website names nobody | Its team and contact pages | [`findContacts.ts`](server/src/pipeline/findContacts.ts) |
 
 All of these go through one small file, [`server/src/services/olostep.ts`](server/src/services/olostep.ts), which uses the
 official `olostep` SDK. It also keeps the search fast and the cost under control:
@@ -115,6 +119,8 @@ official `olostep` SDK. It also keeps the search fast and the cost under control
 
 - If the name or the quote is not really on the page, the lead is dropped.
 - A company found only by web search must show the need on its own website.
+- A contact is shown only when the full name and the role stand next to each other on a public page.
+- Shop and newsletter lines, such as "Sign up for new drops", are never accepted as proof.
 - Forum posts known to be older than a year are skipped.
 - Email addresses are shown only when the company publishes them on its own site. They are never guessed.
 - A message with a number that is not in the evidence is refused and written again.
@@ -127,7 +133,7 @@ official `olostep` SDK. It also keeps the search fast and the cost under control
 
 - **Find customers:** start a search and watch every step.
 - **Results:** customers with their proof, competitors and who uses them, your product, and every name that was left out
-  with the reason.
+  with the reason. Job posts and Hacker News posts show how old they are, and one click exports everything to a spreadsheet.
 - **My searches:** every saved search, with the messages that are waiting, sent and answered.
 - **Outreach:** all messages in one list, so the founder knows who to follow up with.
 - **Profile:** the name, role and product that Findaly uses to sign messages.
@@ -157,7 +163,9 @@ findaly/
 │   │   │   ├── mergeLeads.ts        Steps 4 and 6: joins repeats and gives points
 │   │   │   ├── filterCustomers.ts   Step 4: removes what does not fit
 │   │   │   ├── researchCustomers.ts Step 5
-│   │   │   └── writeMessage.ts      Step 7
+│   │   │   ├── postDate.ts          When a job or a thread was posted
+│   │   │   ├── findContacts.ts      Step 7
+│   │   │   └── writeMessage.ts      Step 8
 │   │   ├── services/
 │   │   │   ├── olostep.ts           Every Olostep request and the credit budget
 │   │   │   └── llm.ts               Gemini, Groq, OpenAI and Anthropic

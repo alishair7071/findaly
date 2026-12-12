@@ -92,7 +92,7 @@ export function checkLead(option: Answer['leads'][number], batch: Item[]): Lead 
     name,
     website: seen ? website : null,
     websiteGuess: seen ? null : website,
-    proof: { source: item.source, url: item.url, quote, competitor: item.competitor },
+    proof: { source: item.source, url: item.url, quote, competitor: item.competitor, date: item.date ?? null },
   };
 }
 

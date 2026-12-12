@@ -24,6 +24,9 @@ export async function createSearch(run: Run): Promise<void> {
   );
 }
 
+/** The fit and the guessed website have no columns of their own. */
+const researchOf = ({ research, fit, websiteGuess }: Customer) => ({ ...research, fit, websiteGuess });
+
 export async function saveResults(run: Run): Promise<void> {
   if (run.product) {
     const { name, summary, customerTypes, existingCustomers } = run.product;
@@ -74,7 +77,7 @@ export async function saveResults(run: Run): Promise<void> {
             proofs: customer.proofs,
             status: customer.status,
             reject_reason: customer.rejectReason,
-            research: { ...customer.research, fit: customer.fit, websiteGuess: customer.websiteGuess },
+            research: researchOf(customer),
             score: customer.score,
             rank: customer.rank,
           })),
@@ -150,6 +153,10 @@ export async function saveDecision(customer: Customer, founderId: string): Promi
   check(await db().from('customers').update(changes).eq('id', customer.id).eq('founder_id', founderId));
 }
 
+export async function saveResearch(customer: Customer, founderId: string): Promise<void> {
+  check(await db().from('customers').update({ research: researchOf(customer) }).eq('id', customer.id).eq('founder_id', founderId));
+}
+
 const statusOf = (row: Record<string, any>): Run['status'] =>
   isStuck(row.status, row.created_at) ? 'failed' : row.status;
 
@@ -214,7 +221,14 @@ export async function loadRun(id: string, founderId: string): Promise<Run | null
           rejectReason: c.reject_reason,
           fit: c.research?.fit ?? null,
           research: c.research?.what
-            ? { what: c.research.what, why: c.research.why, quote: c.research.quote, email: c.research.email }
+            ? {
+                what: c.research.what,
+                why: c.research.why,
+                quote: c.research.quote,
+                email: c.research.email,
+                contactUrl: c.research.contactUrl ?? null,
+                contact: c.research.contact ?? null,
+              }
             : null,
           score: c.score,
           rank: c.rank,

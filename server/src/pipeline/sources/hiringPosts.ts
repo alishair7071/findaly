@@ -2,6 +2,7 @@ import type { Web } from '../../services/olostep.js';
 import type { FoundCompetitor, Lead, SearchHit, SearchPlan, SourceResult } from '../../types.js';
 import { findName, links, mainText, nameKey, sentenceWith } from '../../utils/text.js';
 import { websiteOnPage } from '../extractLeads.js';
+import { jobDate } from '../postDate.js';
 import { searchAll } from './shared.js';
 
 const JOB_SITES = ['jobs.ashbyhq.com', 'boards.greenhouse.io', 'job-boards.greenhouse.io', 'jobs.lever.co'];
@@ -22,7 +23,8 @@ export async function hiringPosts(found: FoundCompetitor[], plan: SearchPlan, we
 
   const leads = await Promise.all(
     posts.slice(0, 12).map(async ({ hit, company }): Promise<Lead | null> => {
-      const page = (await web.tryScrape(hit.url)) || `${hit.title}. ${hit.description}`;
+      const [read, date] = await Promise.all([web.tryScrape(hit.url), jobDate(hit.url)]);
+      const page = read || `${hit.title}. ${hit.description}`;
       const rival = rivals.find((name) => findName(page, name)) ?? null;
       const quote = sentenceWith(page, rival ?? plan.hiringTerm);
       if (!quote || quote.length < 12) return null;
@@ -32,7 +34,7 @@ export async function hiringPosts(found: FoundCompetitor[], plan: SearchPlan, we
         website: websiteOnPage({ url: hit.url, links: links(page, hit.url) }, company),
         websiteGuess: null,
         about: aboutCompany(page, company),
-        proof: { source: 'hiring', url: hit.url, quote, competitor: rival },
+        proof: { source: 'hiring', url: hit.url, quote, competitor: rival, date },
       };
     }),
   );

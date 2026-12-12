@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import type { Customer, Message, Run, Source } from '../../types';
+import type { Customer, Run, Source } from '../../types';
 import { CustomerDetails } from './CustomerDetails';
 import { CustomerRow } from './CustomerRow';
 
@@ -22,11 +22,11 @@ interface Props {
   isOpen: boolean;
   onPick: (id: string) => void;
   onClose: () => void;
-  onMessage: (id: string, message: Message) => void;
+  onChange: (id: string, changes: Partial<Customer>) => void;
   onRemove: ((id: string) => void) | null;
 }
 
-export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose, onMessage, onRemove }: Props) {
+export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose, onChange, onRemove }: Props) {
   const details = useRef<HTMLElement>(null);
   const groups = GROUPS.map(([, title]) => ({
     title,
@@ -86,7 +86,7 @@ export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose
           key={picked.id}
           run={run}
           customer={picked}
-          onMessage={(message) => onMessage(picked.id, message)}
+          onChange={(changes) => onChange(picked.id, changes)}
           onRemove={onRemove && (() => onRemove(picked.id))}
         />
       </article>

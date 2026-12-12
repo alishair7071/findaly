@@ -141,13 +141,19 @@ export function mainText(markdown: string): string {
 
 const SHARED_INBOX = /^(hello|hi|contact|info|sales|team|support|partnerships?|business|founders?|press|office)@/i;
 
-/** An email address the company shows on its own site. Shared inboxes come first. */
-export function publicEmail(page: string, domain: string | null): string | null {
+/** "jane@" and "jane.lee@" belong to Jane Lee. */
+export function isEmailOf(email: string, name: string | undefined): boolean {
+  const first = name?.toLowerCase().split(/\s+/)[0] ?? '';
+  return first.length > 1 && email.split('@')[0]?.split(/[._-]/)[0] === first;
+}
+
+/** An email address the company shows on its own site: the one of this person, then a shared inbox, then any other. */
+export function publicEmail(page: string, domain: string | null, person?: string): string | null {
   if (!domain) return null;
   const found = [...page.matchAll(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi)]
     .map((match) => match[0].toLowerCase())
     .filter((email) => domainOf(email.split('@')[1]) === domain && !/^(no-?reply|privacy|legal|abuse|security)@/.test(email));
-  return found.find((email) => SHARED_INBOX.test(email)) ?? found[0] ?? null;
+  return found.find((email) => isEmailOf(email, person)) ?? found.find((email) => SHARED_INBOX.test(email)) ?? found[0] ?? null;
 }
 
 /** Only the parts of a long page that mention one of the words. */

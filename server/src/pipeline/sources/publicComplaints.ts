@@ -1,6 +1,7 @@
 import type { Web } from '../../services/olostep.js';
 import type { FoundCompetitor, Item, SearchPlan, SourceResult } from '../../types.js';
 import { around, domainOf, findName, plain } from '../../utils/text.js';
+import { threadDate } from '../postDate.js';
 import { searchAll } from './shared.js';
 
 /** Source 3: people describing the problem in public. */
@@ -30,6 +31,7 @@ export async function publicComplaints(found: FoundCompetitor[], plan: SearchPla
         title: hit.title,
         text,
         competitor: rivals.find((name) => findName(text, name, false)) ?? null,
+        date: threadDate(hit.url, page),
       };
     }),
   );

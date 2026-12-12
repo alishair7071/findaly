@@ -1,7 +1,9 @@
+import { Download } from 'lucide-react';
 import { useState, type Dispatch, type SetStateAction } from 'react';
+import { downloadCustomers } from '../../lib/exportCustomers';
 import { dayOf, hostOf, titleOf } from '../../lib/format';
 import { Link } from '../../lib/navigation';
-import type { Message, Run } from '../../types';
+import type { Customer, Run } from '../../types';
 import { Alert } from '../Alert';
 import { PageTitle } from '../PageTitle';
 import { CompetitorsTab } from './CompetitorsTab';
@@ -36,10 +38,10 @@ export function ResultsView({ run, setRun, error, change, onSave }: Props) {
     ['out', 'Left out', run.customers.length - kept.length],
   ];
 
-  const setMessage = (id: string, message: Message) =>
+  const changeCustomer = (id: string, changes: Partial<Customer>) =>
     setRun(
       (current) =>
-        current && { ...current, customers: current.customers.map((c) => (c.id === id ? { ...c, message } : c)) },
+        current && { ...current, customers: current.customers.map((c) => (c.id === id ? { ...c, ...changes } : c)) },
     );
   const decide = (id: string, keep: boolean) => change(`/customers/${id}`, 'PATCH', { kept: keep });
   const openCustomer = (id: string) => {
@@ -57,9 +59,17 @@ export function ResultsView({ run, setRun, error, change, onSave }: Props) {
     <div className="space-y-5">
       <div className={`space-y-5 ${isOpen && tab === 'customers' ? 'max-lg:hidden' : ''}`}>
         <PageTitle title={run.product?.name ?? titleOf(run)} text={about.filter(Boolean).join(', ')}>
-          <Link to="/" className="btn-quiet">
-            New search
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {kept.length > 0 && (
+              <button type="button" className="btn-quiet" onClick={() => downloadCustomers(run, kept)}>
+                <Download className="size-4" aria-hidden />
+                Export list
+              </button>
+            )}
+            <Link to="/" className="btn-quiet">
+              New search
+            </Link>
+          </div>
         </PageTitle>
 
         <Alert text={run.error ?? error} />
@@ -98,7 +108,7 @@ export function ResultsView({ run, setRun, error, change, onSave }: Props) {
           isOpen={isOpen}
           onPick={openCustomer}
           onClose={() => setIsOpen(false)}
-          onMessage={setMessage}
+          onChange={changeCustomer}
           onRemove={editable ? removeCustomer : null}
         />
       )}

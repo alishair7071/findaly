@@ -5,6 +5,8 @@ export interface Proof {
   url: string;
   quote: string;
   competitor: string | null;
+  /** The day it was posted, when the page or job board says it. */
+  date?: string | null;
 }
 
 export interface Customer {
@@ -16,7 +18,14 @@ export interface Customer {
   proofs: Proof[];
   status: 'candidate' | 'kept' | 'rejected';
   rejectReason: string | null;
-  research: { what: string; why: string; quote: string | null; email: string | null } | null;
+  research: {
+    what: string;
+    why: string;
+    quote: string | null;
+    email: string | null;
+    contactUrl?: string | null;
+    contact?: { name: string; role: string; url: string } | null;
+  } | null;
   rank: number | null;
   message: Message | null;
 }

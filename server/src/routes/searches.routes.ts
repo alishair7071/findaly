@@ -15,11 +15,13 @@ import { newRun, startRun, stopRun, viewOf, wentWrong } from '../pipeline/run.js
 import { providers } from '../services/llm.js';
 import type { Start } from '../types.js';
 import { cleanWebsite } from '../utils/text.js';
+import { contactRoutes } from './contacts.routes.js';
 import { findRun } from './findRun.js';
 import { messageRoutes } from './messages.routes.js';
 
 export const searchRoutes = Router();
 searchRoutes.use('/:id/customers/:customerId/message', messageRoutes);
+searchRoutes.use('/:id/customers/:customerId/contact', contactRoutes);
 
 /** The guest's address as a one-way code, so the address itself is never stored. */
 const guestOf = (req: Request) =>

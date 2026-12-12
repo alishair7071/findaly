@@ -59,13 +59,16 @@ export async function writeMessage(
         status: 'draft',
         to: isReply ? null : (customer.research?.email ?? null),
         subject,
-        body: isReply ? body : `Hi ${customer.name} team,\n\n${body}\n\n${signature(sender, product)}`,
+        body: isReply ? body : `Hi ${firstName(customer) ?? `${customer.name} team`},\n\n${body}\n\n${signature(sender, product)}`,
       };
     }
     problem = `\nYour last try was refused: ${wrong}. Write it again and fix that.`;
   }
   throw new Error('The message contained facts we could not check, so it was not shown. Please try again.');
 }
+
+/** The email goes to a real person when we know one. */
+const firstName = ({ research }: Customer) => research?.contact?.name.split(/\s+/)[0] ?? null;
 
 function factsFor(customer: Customer, product: Product): string {
   const proofs = customer.proofs
@@ -82,6 +85,7 @@ function factsFor(customer: Customer, product: Product): string {
   return (
     `The product: ${product.name}. ${product.summary}\n` +
     `They are: ${customer.name}${research ? `. ${research.what}` : ''}\n` +
+    (research?.contact ? `The email goes to: ${research.contact.name}, ${research.contact.role}\n` : '') +
     (research ? `Why the product fits: ${research.why}\n` : '') +
     `<web>\n${proofs}${research?.quote ? `\n- on their own website: "${research.quote}"` : ''}\n</web>`
   );
