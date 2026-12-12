@@ -1,0 +1,37 @@
+{
+  "name": "findaly-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Findaly API: finds customers on the live web with Olostep and proves each one.",
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "save-demo": "tsx scripts/save-demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/groq": "^4.0.95",
+    "@ai-sdk/openai": "^4.0.134",
+    "@supabase/supabase-js": "^2.120.0",
+    "ai": "^7.1.5",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "olostep": "^1.2.3",
+    "tldts": "^7.6.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,1711 @@
+{
+ "id": "demo",
+ "founderId": null,
+ "productId": null,
+ "website": "https://olostep.com",
+ "details": null,
+ "status": "done",
+ "steps": [
+  {
+   "key": "product",
+   "label": "Understand the product",
+   "status": "done",
+   "detail": "Olostep"
+  },
+  {
+   "key": "competitors",
+   "label": "Find competitors",
+   "status": "done",
+   "detail": "5 competitors"
+  },
+  {
+   "key": "competitor_customer",
+   "label": "Read competitors' customer pages",
+   "status": "done",
+   "detail": "8 pages"
+  },
+  {
+   "key": "hiring",
+   "label": "Search hiring posts",
+   "status": "done",
+   "detail": "6 pages"
+  },
+  {
+   "key": "complaint",
+   "label": "Search public complaints",
+   "status": "done",
+   "detail": "8 pages"
+  },
+  {
+   "key": "web",
+   "label": "Search the web",
+   "status": "done",
+   "detail": "23 pages"
+  },
+  {
+   "key": "list",
+   "label": "Build the customer list",
+   "status": "done",
+   "detail": "57 possible customers"
+  },
+  {
+   "key": "filter",
+   "label": "Remove companies that do not fit",
+   "status": "done",
+   "detail": "50 left"
+  },
+  {
+   "key": "research",
+   "label": "Research the best companies and check the proof",
+   "status": "done",
+   "detail": "18 good customers"
+  }
+ ],
+ "product": {
+  "name": "Olostep",
+  "website": "https://olostep.com",
+  "summary": "Olostep sells a web data API that lets AI agents and AI products search, scrape, crawl and structure data from the web. It is built for engineering teams and AI startups that need clean, LLM-ready web data at scale.",
+  "category": "web scraping API",
+  "customerTypes": [
+   {
+    "name": "AI content automation startups",
+    "why": "They need fresh web pages and blog data to generate and publish content automatically."
+   },
+   {
+    "name": "AI research and answer engine startups",
+    "why": "They need live search results and clean page text to ground their AI answers."
+   },
+   {
+    "name": "AI agent workflow builder startups",
+    "why": "Their agents need to read and monitor websites without running their own browsers or proxies."
+   }
+  ],
+  "existingCustomers": [
+   "Merchkit",
+   "AirOps",
+   "Podqi",
+   "Contents",
+   "Gumloop",
+   "Verisave",
+   "OpenMart"
+  ]
+ },
+ "plan": {
+  "competitorNames": [
+   "Firecrawl",
+   "Apify",
+   "ScrapingBee",
+   "Bright Data",
+   "Browserbase",
+   "Diffbot"
+  ],
+  "competitorQueries": [
+   "web scraping API for AI agents",
+   "Firecrawl alternatives"
+  ],
+  "customerQueries": [
+   "AI content automation startups publishing blog posts",
+   "AI research assistant startups answering questions from live web sources",
+   "AI sales prospecting startups enriching leads from company websites"
+  ],
+  "backupQueries": [
+   "AI answer engine startups",
+   "AI agent workflow builder startups",
+   "LLM RAG product startups indexing websites"
+  ],
+  "hiringTerm": "web scraping",
+  "jobQuery": "web scraping engineer job",
+  "problem": "Scrapers keep breaking and blocking our data pipeline"
+ },
+ "competitors": [
+  {
+   "id": "ac3c0134-c129-4ee0-9af9-289d86aa9ab7",
+   "name": "Firecrawl",
+   "website": "https://firecrawl.dev",
+   "description": "Web scraping and search API turning pages into Markdown or JSON for AI.",
+   "sourceUrl": "https://scrapegraphai.com/blog/olostep-alternatives",
+   "removed": false
+  },
+  {
+   "id": "b778616d-4d93-4330-93a5-b61d410ae552",
+   "name": "Apify",
+   "website": "https://apify.com",
+   "description": "Web scraping and automation platform with a marketplace of serverless scraping tools.",
+   "sourceUrl": "https://scrapegraphai.com/blog/olostep-alternatives",
+   "removed": false
+  },
+  {
+   "id": "5da9ad96-e063-4df4-915b-4da0876873bb",
+   "name": "Context.dev",
+   "website": "https://context.dev",
+   "description": "Web data API for AI agents to scrape, search and crawl.",
+   "sourceUrl": "https://datacircle.dev/olostep-alternatives",
+   "removed": false
+  },
+  {
+   "id": "e766cc5d-3e7b-482e-abd8-0c75fe2d79eb",
+   "name": "ScrapingBee",
+   "website": "https://www.scrapingbee.com",
+   "description": "Web scraping API with JavaScript rendering and proxy handling.",
+   "sourceUrl": "https://scrapegraphai.com/blog/olostep-alternatives",
+   "removed": false
+  },
+  {
+   "id": "5445ffec-8468-4f50-8e56-567f956c2bec",
+   "name": "Oxylabs",
+   "website": "https://oxylabs.io",
+   "description": "Web Scraper API for AI agents with CAPTCHA and JavaScript rendering handled.",
+   "sourceUrl": "https://www.g2.com/products/olostep/competitors/alternatives",
+   "removed": false
+  }
+ ],
+ "customers": [
+  {
+   "id": "29fdff49-ece4-4452-af47-eb586c76c0b0",
+   "kind": "company",
+   "name": "Reo-dev",
+   "website": "https://www.reo.dev",
+   "websiteGuess": null,
+   "sources": [
+    "hiring"
+   ],
+   "proofs": [
+    {
+     "source": "hiring",
+     "url": "https://jobs.ashbyhq.com/reo-dev/32ddb864-06d0-4e43-9efe-36ac620a9618",
+     "quote": "For example: spot funding signals in our ICP segment, enrich each company's website with Firecrawl to get the intel, generate personalized AI SDR messaging based on our historical email intent templates, push it to HeyReach or Instantly for",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Sells developer intent data to help devtool sales teams find buyers.",
+    "why": "It pays Firecrawl to scrape company websites for buying signals, so it needs clean web data at scale.",
+    "quote": "Technical buying signals from 50+ sources to identify who's evaluating your product and what they're doing",
+    "email": null
+   },
+   "score": 80,
+   "rank": 1,
+   "message": null
+  },
+  {
+   "id": "dfceb539-6dda-4d5f-adbd-5dadd1cf82c6",
+   "kind": "company",
+   "name": "Nascent",
+   "website": "https://nascentmarkets.xyz",
+   "websiteGuess": null,
+   "sources": [
+    "hiring"
+   ],
+   "proofs": [
+    {
+     "source": "hiring",
+     "url": "https://jobs.ashbyhq.com/nascent/08f07bcf-1646-4c87-830d-6d2f1f4cd615",
+     "quote": "that feed Nascent's trading and research operations with the data they need to compete - building and operating the web scraping and data acquisition infrastructure that runs 24/7 across a heterogeneous fleet of machines, providers, and",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Runs trading and research systems in liquid markets, fed by its own data pipelines.",
+    "why": "It hires engineers to run 24/7 web scraping for its trading data, so it needs web data at scale.",
+    "quote": "We research, build, and operate trading systems across liquid markets",
+    "email": null
+   },
+   "score": 80,
+   "rank": 2,
+   "message": null
+  },
+  {
+   "id": "a2e0641d-d0aa-4b69-82d2-785090a0614a",
+   "kind": "company",
+   "name": "Adthena",
+   "website": "https://adthena.com",
+   "websiteGuess": "https://www.adthena.com",
+   "sources": [
+    "hiring"
+   ],
+   "proofs": [
+    {
+     "source": "hiring",
+     "url": "https://jobs.ashbyhq.com/adthena/3a63a100-b0f6-4523-8703-523a7434588e",
+     "quote": "What you'll do at Adthena As a Senior Anti-Bot Engineer, you will design, build, and operate large-scale, resilient web scraping systems, with a strong focus on Google and Google-like search environments.",
+     "competitor": null
+    },
+    {
+     "source": "hiring",
+     "url": "https://jobs.ashbyhq.com/adthena/28457657-660b-40b3-8bfd-ae286d6e6f81",
+     "quote": "What you'll do at Adthena As a Senior Anti-Bot Engineer, you will design, build, and operate large-scale, resilient web scraping systems, with a strong focus on Google and Google-like search environments.",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Sells search intelligence for ads, tracking competitor ads and brand visibility in search.",
+    "why": "It hires engineers to scrape Google search at scale, so it needs reliable search data.",
+    "quote": "Your competitors are already buying ChatGPT ads. See where, and on which prompts.",
+    "email": null
+   },
+   "score": 75,
+   "rank": 3,
+   "message": null
+  },
+  {
+   "id": "d1de787a-a4de-4420-b866-3e990b3c9875",
+   "kind": "company",
+   "name": "Seon",
+   "website": "https://seon.io",
+   "websiteGuess": "https://seon.io",
+   "sources": [
+    "hiring"
+   ],
+   "proofs": [
+    {
+     "source": "hiring",
+     "url": "https://jobs.ashbyhq.com/seon/bd6b23d5-c582-4eb5-9b7b-b4877f3a2153",
+     "quote": "Seon - Back to Seon's Job Listings - Associate Software Engineer - Web Scraping Location Budapest Employment Type Full time Location Type Hybrid Department Engineering Compensation - HUF 15.5M - HUF 21M • Offers Equity The posted range",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Sells fraud prevention for stopping automated attacks on online businesses.",
+    "why": "It hires engineers for web scraping, so it likely needs web data for its fraud work.",
+    "quote": null,
+    "email": null
+   },
+   "score": 75,
+   "rank": 4,
+   "message": null
+  },
+  {
+   "id": "51dba89e-972d-41cd-ba0c-3ab3bd4f9ebf",
+   "kind": "company",
+   "name": "Credal",
+   "website": "https://credal.com",
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Credal \"We scrape more than 6M URLs a month for our users' agents without any web scraping code.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Sells an enterprise platform for building and governing AI agents and MCP servers.",
+    "why": "It pays Firecrawl to scrape over 6M URLs a month for its users' agents, so it needs web data.",
+    "quote": "Connect every system and data source",
+    "email": null
+   },
+   "score": 70,
+   "rank": 5,
+   "message": null
+  },
+  {
+   "id": "854f87fc-5a9a-4769-9df9-5c6029ba0593",
+   "kind": "company",
+   "name": "Retell",
+   "website": "https://retell.com",
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Retell \"Firecrawl made our knowledge base creation workflow easy, handling different kinds of websites reliably.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Sells voice AI agents that answer calls, book appointments, and handle contact center work.",
+    "why": "It pays Firecrawl to build knowledge bases from websites, so it needs reliable web content extraction.",
+    "quote": "Knowledge Base AI uses existing knowledge",
+    "email": null
+   },
+   "score": 70,
+   "rank": 6,
+   "message": null
+  },
+  {
+   "id": "f391c8bf-4c82-4dc0-bfd1-2340a9d4bd58",
+   "kind": "company",
+   "name": "SiteGPT",
+   "website": "https://sitegpt.ai",
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev/customers",
+     "quote": "SiteGPT moved its crawling off Firecrawl in under a day.",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Builds AI support chatbots trained on customer websites.",
+    "why": "It crawls customer websites to train chatbots, so it needs fast, reliable crawling.",
+    "quote": "Enter your URL for SiteGPT to scan, or upload files, or drop in raw text content.",
+    "email": "bhanu@sitegpt.ai"
+   },
+   "score": 70,
+   "rank": 7,
+   "message": null
+  },
+  {
+   "id": "0337ab2a-4555-4bd4-8746-f6967f11af79",
+   "kind": "company",
+   "name": "Supermemory",
+   "website": "https://supermemory.com",
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev/customers",
+     "quote": "Supermemory wanted one API for website extraction, PDF extraction, and crawling.",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Builds memory and retrieval systems for AI agents.",
+    "why": "It builds memory for agents, so it needs web pages pulled in as memory content.",
+    "quote": "Sync data from everywhere into one index your product can search.",
+    "email": null
+   },
+   "score": 70,
+   "rank": 8,
+   "message": null
+  },
+  {
+   "id": "0176c9e4-0101-4606-8ac6-825275d8df59",
+   "kind": "company",
+   "name": "Botpress",
+   "website": "https://botpress.com",
+   "websiteGuess": "https://botpress.com",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "PHMG DoorDash Gamma Read story You.com Sprinklr Cognism Ada 11x Read story Botpress Read story Aleph Alpha Sierra Shopify Lovable Read story Canva Zapier Read",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Builds AI agents that resolve customer support tickets.",
+    "why": "It already pays Firecrawl for web scraping, so it needs web data for its agents.",
+    "quote": null,
+    "email": null
+   },
+   "score": 65,
+   "rank": 9,
+   "message": null
+  },
+  {
+   "id": "0dd03232-dd6c-409f-9987-508e2139f6c2",
+   "kind": "company",
+   "name": "Stack AI",
+   "website": "https://stack.ai",
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Stack AI \"This allowed us to integrate their scraping API into our existing data ingestion pipeline in less than 15 minutes.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Enterprise platform for building AI agents and workflows.",
+    "why": "It already pays Firecrawl for scraping, so it needs web data for its agent workflows.",
+    "quote": null,
+    "email": null
+   },
+   "score": 65,
+   "rank": 10,
+   "message": null
+  },
+  {
+   "id": "f71d8a15-b2ca-4f2a-b4ed-40fc5623a48a",
+   "kind": "company",
+   "name": "Dub",
+   "website": "https://dub.co",
+   "websiteGuess": "https://dub.co",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Dub \"Firecrawl makes building AI features with web data ridiculously simple by turning any website into clean, structured data.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Short link, conversion tracking and affiliate program platform.",
+    "why": "It already pays Firecrawl for web data to build AI features, so it needs that data too.",
+    "quote": null,
+    "email": "danielle@dub.co"
+   },
+   "score": 65,
+   "rank": 11,
+   "message": null
+  },
+  {
+   "id": "2f24136b-2763-4d5d-bb22-e8d5b53b57a7",
+   "kind": "company",
+   "name": "Intercom",
+   "website": "https://www.intercom.com",
+   "websiteGuess": "https://www.intercom.com",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://apify.com/success-stories",
+     "quote": "To expand Fin's knowledge, Intercom needs content from customer websites. Apify lets them get and process that data in minutes.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Sells AI helpdesk and customer service software.",
+    "why": "It already pays Apify to pull customer website content for its Fin AI agent.",
+    "quote": null,
+    "email": "press@intercom.com"
+   },
+   "score": 65,
+   "rank": 12,
+   "message": null
+  },
+  {
+   "id": "d3420831-6dd5-4141-b623-67c1c19fc009",
+   "kind": "person",
+   "name": "pipboyguy",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "complaint"
+   ],
+   "proofs": [
+    {
+     "source": "complaint",
+     "url": "https://news.ycombinator.com/item?id=47578663",
+     "quote": "I was paying about $190/month for Firecrawl. It worked, but it was expensive and felt half baked.",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 55,
+   "rank": 13,
+   "message": null
+  },
+  {
+   "id": "28ccb916-be5f-4369-a308-a02650001786",
+   "kind": "company",
+   "name": "Rixx",
+   "website": "https://rixx.app",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://rixx.app/ai-research-assistant",
+     "quote": "Rixx searches the live web before it answers a factual question, reads the files you give it",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 9,
+   "research": {
+    "what": "AI research assistant that answers questions with cited sources.",
+    "why": "It searches the live web for answers, so it needs live search results and clean page text.",
+    "quote": "Ask anything and get an answer you can check",
+    "email": null
+   },
+   "score": 55,
+   "rank": 14,
+   "message": null
+  },
+  {
+   "id": "daf06a46-7ff4-4382-a57a-710a36ce2f17",
+   "kind": "company",
+   "name": "Jottler",
+   "website": "https://jottler.co",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://jottler.co/",
+     "quote": "Every article is built on real data from 14+ crawled sources - not thin AI filler.",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 9,
+   "research": {
+    "what": "Automates daily SEO articles from crawled web sources.",
+    "why": "It writes articles from 14+ crawled sources each day, so it needs fresh web data at scale.",
+    "quote": "Jottler crawls your sitemap, maps every internal link, and analyzes your existing content and audience.",
+    "email": "support@jottler.co"
+   },
+   "score": 55,
+   "rank": 15,
+   "message": null
+  },
+  {
+   "id": "b610b117-0ef2-4002-8c41-e6375330f460",
+   "kind": "company",
+   "name": "Wordiva",
+   "website": "https://wordiva.ai",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://wordiva.ai/",
+     "quote": "Wordiva's AI agent learns your brand, writes SEO-optimized articles, generates custom images",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Sells an AI agent that writes and publishes SEO blog articles for websites.",
+    "why": "Its crawler reads customer websites to learn brand and topics, so it needs fresh web content.",
+    "quote": "Our crawler scans your website, extracts your USP, identifies your ICP",
+    "email": null
+   },
+   "score": 50,
+   "rank": 16,
+   "message": null
+  },
+  {
+   "id": "16f8904f-dbcb-4285-884e-2832f29b0a45",
+   "kind": "company",
+   "name": "DropContent",
+   "website": "https://dropcontent.co",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://dropcontent.co/",
+     "quote": "DropContent automatically publishes 30 SEO-optimized blog posts to your website every month",
+     "competitor": null
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 8,
+   "research": {
+    "what": "Sells automated SEO blog publishing, 30 posts a month, to customer websites.",
+    "why": "It researches competitor pages and search trends to write posts, so it needs fresh web data.",
+    "quote": "Real keyword research based on competitor analysis and search trends",
+    "email": null
+   },
+   "score": 50,
+   "rank": 17,
+   "message": null
+  },
+  {
+   "id": "4e9bbb7d-fa56-4453-942c-44a7539281c6",
+   "kind": "company",
+   "name": "Athena Intelligence",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Athena Intelligence \"The ability to quickly capture website content in a format that our language models can readily consume is invaluable to us.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Uses website content to feed its language models.",
+    "why": "It already pays Firecrawl to capture website content for its language models, so it needs web data.",
+    "quote": null,
+    "email": null
+   },
+   "score": 45,
+   "rank": 18,
+   "message": null
+  },
+  {
+   "id": "2774c047-1030-48fb-9d7f-356ece59da4b",
+   "kind": "company",
+   "name": "Delphi",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Delphi \"One API turns arbitrary websites into clean markdown.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "kept",
+   "rejectReason": null,
+   "fit": 7,
+   "research": {
+    "what": "Uses Firecrawl to turn websites into clean markdown.",
+    "why": "It already pays Firecrawl to turn websites into clean markdown, so it needs web data.",
+    "quote": null,
+    "email": null
+   },
+   "score": 45,
+   "rank": 19,
+   "message": null
+  },
+  {
+   "id": "8e582995-9bbe-4690-af49-35e1042436a3",
+   "kind": "company",
+   "name": "Helio",
+   "website": "https://www.helio.im",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://www.helio.im/use-cases/information-gathering/",
+     "quote": "Your AI teammate researches across sources, dedupes and reconciles what it finds, and hands back an answer where every line traces to a source.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "63255df4-0675-4cb3-b699-afeb4abd449e",
+   "kind": "company",
+   "name": "OutBlog",
+   "website": "https://www.outblogai.com",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://www.outblogai.com/solutions/startup-founders/",
+     "quote": "OutBlog - The marketing content automation platform.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "bc720926-ba5b-4ca4-bae0-84aae8778ce2",
+   "kind": "company",
+   "name": "Creuto",
+   "website": "https://creuto.com",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://creuto.com/products/ai-blog-automation-software",
+     "quote": "It finds topics and keywords, writes the blog, creates images, checks SEO quality and publishes the post to your website.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "c2a43479-2d2d-463c-9000-870bd7ada5d2",
+   "kind": "company",
+   "name": "Toba",
+   "website": "https://toba.ai",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://toba.ai/",
+     "quote": "Toba tracks the news and trends in your niche, writes human-sounding posts in your brand voice",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "adf22580-c852-42ad-bc6d-906636345199",
+   "kind": "company",
+   "name": "Minimal",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Minimal \"Storefronts come to us in every shape imaginable, and no matter the complexity, Firecrawl turns each one into clean, structured data our AI support",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "be35df40-2194-4552-85dd-1408b3f4f96b",
+   "kind": "company",
+   "name": "Answer HQ",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Answer HQ \"Firecrawl is reliable, performant, and easy-to-use web scraping infrastructure.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "42c3ec08-932d-4de4-a73d-95e5de5aa090",
+   "kind": "company",
+   "name": "amotivv",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "amotivv \"Live web reach is a core primitive for us, not a nice to have.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "d8b8ddc1-5ca6-422a-8684-ce6dce3dd62c",
+   "kind": "company",
+   "name": "11x",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Read story Alibaba PHMG DoorDash Gamma Read story You.com Sprinklr Cognism Ada 11x Read story Botpress Read story Aleph Alpha Sierra Shopify Lovable Read story",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "71a759d8-978b-41dc-9c2b-24e8037f0262",
+   "kind": "company",
+   "name": "Cargo",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Cargo \"If you need to access the web, I don't know a better alternative.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "3f541833-c2ae-42b0-96a9-1f8298f9d5e0",
+   "kind": "company",
+   "name": "Gamma",
+   "website": null,
+   "websiteGuess": "https://gamma.app",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "story Canva Zapier Read story Apple Replit Read story Alibaba PHMG DoorDash Gamma Read story You.com Sprinklr Cognism Ada 11x Read story Botpress Read story",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "3e3dc856-f890-4f75-8a74-d3e4535f1944",
+   "kind": "company",
+   "name": "Replit",
+   "website": null,
+   "websiteGuess": "https://replit.com",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "on G2 1,000+ reviews Shopify Lovable Read story Canva Zapier Read story Apple Replit Read story Alibaba PHMG DoorDash Gamma Read story You.com Sprinklr Cognism",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "b796ce04-5705-40da-bffd-0efde4cd599c",
+   "kind": "company",
+   "name": "Comp AI",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev",
+     "quote": "our logo Comp AI logo Squad logo Tuomo Riekki Tuomo Riekki Co-founder @ Zero \" Migrating to Context.dev was extremely easy.",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "9aa4ff0d-16ad-4a96-9b4d-b96d543295f1",
+   "kind": "company",
+   "name": "Squad",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev",
+     "quote": "our logo Comp AI logo Squad logo Tuomo Riekki Tuomo Riekki Co-founder @ Zero \" Migrating to Context.dev was extremely easy.",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "885346f6-bda9-4b40-a491-70f622789e8f",
+   "kind": "company",
+   "name": "nativeWP",
+   "website": "https://nativewp.app",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://nativewp.app/",
+     "quote": "The only AI content platform purpose-built for WordPress.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 6,
+   "research": null,
+   "score": 40,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "474c9ac6-ffca-46bd-bab9-55137e7d6346",
+   "kind": "company",
+   "name": "Relevan",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Relevan \"Now we have all the data we need instantaneously.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "a10de798-fe4b-47c2-8efa-6d217966fcde",
+   "kind": "company",
+   "name": "Engage Together",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Engage Together \"[Firecrawl] took all the custom work out of it.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "9441fa4e-49e3-4433-9972-72b87b52ff57",
+   "kind": "company",
+   "name": "MedProfile",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "MedProfile \"With Firecrawl, doctors don't have to retype their whole career.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "c2181fc4-6dc0-41e6-997e-46bdfb5bd4bc",
+   "kind": "company",
+   "name": "Spoonbill",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Spoonbill \"Spoonbill is a one-person company, so the question was never \"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "6687b7ef-5aa0-4533-a2b3-2e912e05f09c",
+   "kind": "company",
+   "name": "Contentful",
+   "website": null,
+   "websiteGuess": "https://www.contentful.com",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://firecrawl.dev/customers",
+     "quote": "Contentful \"Firecrawl lets us build powerful demos for any company, from startups with dozens of pages to Fortune 500s with thousands.\"",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "3379f004-a5c3-46dc-b654-eaff439da57d",
+   "kind": "company",
+   "name": "Acai Travel",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://apify.com/success-stories",
+     "quote": "Read the full story Acai Travel logo We were onboarding 10 airlines a week.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "13cec185-0a9a-4a24-91d9-a1b2aa36d067",
+   "kind": "company",
+   "name": "Sazabi",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev/customers",
+     "quote": "Sazabi added Context.dev to its customer onboarding to scan websites for client-side technologies",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "36d23f51-c9c2-485e-a4f4-84e515d66598",
+   "kind": "company",
+   "name": "Zero",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://context.dev/customers/zero-keeps-data-on-20m-companies-fresh-with-context-dev",
+     "quote": "Zero is an AI CRM and revenue platform for fast-growing startups.",
+     "competitor": "Context.dev"
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "864b5dae-6fb0-4915-9a66-7c9f686f67ec",
+   "kind": "company",
+   "name": "ContentBeast",
+   "website": "https://contentbeast.com",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://contentbeast.com/",
+     "quote": "Pop in your URL so ContentBeast can find smarter keywords and topics to rank for.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 35,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "30e4ec75-7272-4ec2-9853-2577b8415fe3",
+   "kind": "company",
+   "name": "FireNova",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://firenova-wbxc.kleap.io/",
+     "quote": "FireNova searches the live internet for you and synthesizes clear, sourced answers in seconds.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 8,
+   "research": null,
+   "score": 30,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "60228947-111a-4b07-84e8-91b77c1786c3",
+   "kind": "company",
+   "name": "Research Desk",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://research.ounie.com/",
+     "quote": "Research Desk searches the live web, reads the pages, and writes you a brief in which every sentence carries the number of a source it actually fetched.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 8,
+   "research": null,
+   "score": 30,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "1701072c-400a-4e51-b01d-4fac3007119f",
+   "kind": "company",
+   "name": "AymarTech",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://aymar.tech/",
+     "quote": "AymarTech is an AI content automation platform that connects to your website, researches low-competition keywords",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 25,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "cdfb8eeb-0168-410a-8f41-bdbc9742beb7",
+   "kind": "company",
+   "name": "Researchly",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://aventure.vc/companies/researchly-san-francisco-ca-us",
+     "quote": "Researchly is an AI web-research tool for people asking questions, with fresh web answers and source citations.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 7,
+   "research": null,
+   "score": 25,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "00dca0cb-1bfe-4aed-a43e-04d2686c2300",
+   "kind": "company",
+   "name": "Elicit",
+   "website": null,
+   "websiteGuess": "https://elicit.com",
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://defoorreport.com/ai-directory/search",
+     "quote": "An AI research assistant that finds, reads and summarizes scientific papers.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 5,
+   "research": null,
+   "score": 15,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "6dfb8e70-44eb-4ac1-82e2-05a06c8c0fb2",
+   "kind": "company",
+   "name": "Consensus",
+   "website": null,
+   "websiteGuess": "https://consensus.app",
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://defoorreport.com/ai-directory/search",
+     "quote": "AI search over peer-reviewed research that shows what the studies say on a question.",
+     "competitor": null
+    }
+   ],
+   "status": "candidate",
+   "rejectReason": null,
+   "fit": 4,
+   "research": null,
+   "score": 10,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "4595cd36-9c09-4a5f-a90b-41d08c6a12b8",
+   "kind": "company",
+   "name": "Source.ai",
+   "website": "https://source.ai",
+   "websiteGuess": null,
+   "sources": [
+    "hiring"
+   ],
+   "proofs": [
+    {
+     "source": "hiring",
+     "url": "https://jobs.lever.co/source.ai/7943a602-187b-4a5e-8ca2-1874688ffc31",
+     "quote": "Dismiss Source logo Experienced Web Scraping Engineer (Remote) Warsaw Engineering - Oxylabs / Full Time / Remote Apply for this job Oxylabs is an enterprise-grade web data infrastructure, purpose-built for organizations operating at global",
+     "competitor": "Oxylabs"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "Sells the same web data products as Olostep.",
+   "fit": 2,
+   "research": {
+    "what": "Owns web data companies, including Oxylabs, that sell scraping and proxy services.",
+    "why": "It sells web data infrastructure, so it is a competitor, not a customer.",
+    "quote": null,
+    "email": "hello@source.ai"
+   },
+   "score": 50,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "2e8947d1-ff3a-43b1-a812-27b6403833de",
+   "kind": "person",
+   "name": "Someone in r/automation",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "complaint"
+   ],
+   "proofs": [
+    {
+     "source": "complaint",
+     "url": "https://www.reddit.com/r/automation/comments/1wu34q8/apify_became_too_expensive_what_to_do/",
+     "quote": "Apify became too expensive. What to do?",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "A complaint, but no clear sign that they would switch",
+   "fit": 5,
+   "research": null,
+   "score": 50,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "0922871c-c7a8-4dba-a499-803191ff7be0",
+   "kind": "person",
+   "name": "Someone in r/apify",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "complaint"
+   ],
+   "proofs": [
+    {
+     "source": "complaint",
+     "url": "https://www.reddit.com/r/apify/comments/1rt7obr/migrated_from_running_custom_apify_actors_to_a/",
+     "quote": "drained my platform credits faster than expected.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "A complaint, but no clear sign that they would switch",
+   "fit": 4,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "75f742d7-d24f-4eb3-84fd-9ec5dcdb75f9",
+   "kind": "person",
+   "name": "Someone in r/webdev",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "complaint"
+   ],
+   "proofs": [
+    {
+     "source": "complaint",
+     "url": "https://www.reddit.com/r/webdev/comments/1s9q7na/we_had_to_pick_a_scraping_solution_for_a_client/",
+     "quote": "we ran into issues with the credit system.",
+     "competitor": "Firecrawl"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "A complaint, but no clear sign that they would switch",
+   "fit": 4,
+   "research": null,
+   "score": 45,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "4cdbf34a-f52a-4881-beea-364641582a21",
+   "kind": "person",
+   "name": "Forsaken-Bobcat4065",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "complaint"
+   ],
+   "proofs": [
+    {
+     "source": "complaint",
+     "url": "https://www.reddit.com/r/apify/comments/1qvjej2/am_i_the_only_one_who_spent_weeks_on_a_scraper/",
+     "quote": "I spent too much time looping around, and my patience was fading.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "No clear need for this product",
+   "fit": 0,
+   "research": null,
+   "score": 25,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "48dc51d3-db0e-440b-9772-094444f075a5",
+   "kind": "company",
+   "name": "Blogosocial",
+   "website": null,
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://www.blogosocial.com/startup-blog-automation",
+     "quote": "At Blogosocial, we specialize in automating blog creation for startups using a hybrid model",
+     "competitor": null
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "Evidence does not show any web data need.",
+   "fit": 5,
+   "research": {
+    "what": "Automates blog creation for startups using a hybrid model.",
+    "why": "It may use web pages to research blog topics, but the evidence does not show it.",
+    "quote": null,
+    "email": null
+   },
+   "score": 15,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "1e4f015f-2367-402b-a25e-17e6f5e1b3f2",
+   "kind": "company",
+   "name": "Folk",
+   "website": "https://www.folk.com",
+   "websiteGuess": null,
+   "sources": [
+    "web"
+   ],
+   "proofs": [
+    {
+     "source": "web",
+     "url": "https://www.folk.com/use-cases/ai-research-assistant",
+     "quote": "Folk is a research assistant you can text.",
+     "competitor": null
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "No clear need for this product",
+   "fit": 1,
+   "research": null,
+   "score": 15,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "f050162a-ca3c-44ee-95fe-ecbed8842700",
+   "kind": "company",
+   "name": "Groupon",
+   "website": null,
+   "websiteGuess": "https://www.groupon.com",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://apify.com/success-stories",
+     "quote": "Groupon needed to find and connect with new local businesses. Custom scrapers mean clean data in their CRM.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "Too big: a famous giant is very hard to sell to",
+   "fit": 0,
+   "research": null,
+   "score": 10,
+   "rank": null,
+   "message": null
+  },
+  {
+   "id": "8eb7f6eb-3698-4bf8-a252-80c216a8e219",
+   "kind": "company",
+   "name": "EU",
+   "website": null,
+   "websiteGuess": "https://commission.europa.eu",
+   "sources": [
+    "competitor_customer"
+   ],
+   "proofs": [
+    {
+     "source": "competitor_customer",
+     "url": "https://apify.com/success-stories",
+     "quote": "Read the full story EU logo The European Commission uses Apify to track prices across 720 online retailers.",
+     "competitor": "Apify"
+    }
+   ],
+   "status": "rejected",
+   "rejectReason": "Too big: a famous giant is very hard to sell to",
+   "fit": 0,
+   "research": null,
+   "score": 10,
+   "rank": null,
+   "message": null
+  }
+ ],
+ "notes": [],
+ "usage": {
+  "web": {
+   "credits": 5,
+   "searches": 0,
+   "scrapes": 4
+  },
+  "llm": {
+   "calls": 3,
+   "models": [
+    "anthropic/claude-haiku-5-5"
+   ]
+  }
+ },
+ "error": null,
+ "createdAt": "2026-12-12T15:08:32.767Z"
+}

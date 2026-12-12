@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --color-page: #f4f7f6;
+  --color-ink: #12211d;
+  --color-soft: #55665f;
+  --color-line: #d9e2de;
+  --color-brand: #0f5c4a;
+  --color-brand-dark: #0a4436;
+  --color-mark: #ffe9ad;
+  --color-tint: #e6f0ec;
+  --color-bad: #a3322a;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 font-medium transition-colors hover:border-brand disabled:opacity-60;
+  }
+  .text-link {
+    @apply font-semibold text-brand hover:underline;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 placeholder:text-soft/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
