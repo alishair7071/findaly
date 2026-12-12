@@ -51,35 +51,7 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Founder gives a website, a name or a description"] --> B["1. Understand the product"]
-    B --> C["2. Find competitors"]
-    C --> D1["Competitors' customer pages"]
-    C --> D2["Hiring posts"]
-    C --> D3["Public complaints"]
-    C --> D4["Web search"]
-    subgraph S["3. Search four sources at the same time"]
-        D1
-        D2
-        D3
-        D4
-    end
-    D1 --> E["4. Build one list and remove what does not fit"]
-    D2 --> E
-    D3 --> E
-    D4 --> E
-    E --> F["5. Read each company's own website and check the proof"]
-    F --> G{"10 good companies?"}
-    G -- "No: search once more from other angles" --> E
-    G -- Yes --> H["6. Ranked customers with proof"]
-    H --> I["7. Founder clicks: write the message"]
-
-    classDef olostep fill:#0f5c4a,color:#ffffff,stroke:#0f5c4a
-    class B,C,D1,D2,D3,D4,F olostep
-```
-
-*Green steps get live web data from Olostep.*
+![The seven steps of a search. Green steps get live web data from Olostep](docs/how-it-works.png)
 
 1. **Understand the product.** Findaly reads the founder's website. An LLM writes a summary and decides what to search for.
    With only a name, Findaly finds the website and asks "Is this your website?" A product without a website can be
