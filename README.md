@@ -223,8 +223,3 @@ run the files in `server/supabase/migrations` in order, and add the Supabase key
 - Olostep opens Reddit pages only with special approval, so for Reddit we use the text that its search returns.
 - A company whose website could not be matched is shown without one, and gets fewer points.
 - Results are weaker when the main LLM reaches its limit, because lighter models take over.
-
-## Thanks
-
-The idea of finding customers through public signals was inspired by Inroad, an open-source project from the same
-community. Findaly was written from scratch for this hackathon.
