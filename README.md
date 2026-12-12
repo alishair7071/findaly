@@ -1,5 +1,7 @@
 # Findaly
 
+**Try it live: [findaly-app.vercel.app](https://findaly-app.vercel.app)** (no login needed)
+
 **Find your next customers, with proof.**
 
 Finding the first customers is slow: founders read job posts, forums and competitor websites by hand. Findaly
