@@ -8,7 +8,10 @@ message from that proof.
 
 Built for the *Agents at Work* hackathon by Olostep and Dev Weekends.
 
-![The results of a real search for Olostep](docs/results.png)
+[![Watch the demo: Findaly finds 20 customers for Olostep](docs/demo.png)](https://x.com/ali_shair_swe/status/2131867280711843931)
+
+**Watch the demo (2 min):** [on X](https://x.com/ali_shair_swe/status/2131867280711843931) or [here on GitHub](docs/demo.mp4). It shows a real search, from the website to the
+outreach email.
 
 **Contents:** [The problem](#the-problem) · [A real example](#a-real-example) · [How it works](#how-it-works) ·
 [Where Olostep is used](#where-olostep-is-used) · [Why you can trust the results](#why-you-can-trust-the-results) ·
@@ -22,6 +25,8 @@ Lead databases are faster, but they only say that a company exists, not that it 
 Findaly does this research in about 3 minutes, and every result comes with evidence the founder can open and check.
 
 ## A real example
+
+![The results of a real search for Olostep](docs/results.png)
 
 We gave Findaly one thing: `olostep.com`. It found 5 competitors and 57 possible customers, and recommended 19 of
 them. Four of those, one from each source:
