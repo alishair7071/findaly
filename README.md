@@ -10,7 +10,7 @@ Built for the *Agents at Work* hackathon by Olostep and Dev Weekends.
 
 [![Watch the demo: Findaly finds 20 customers for Olostep](docs/demo.png)](https://x.com/ali_shair_swe/status/2131867280711843931)
 
-**Watch the demo (2 min):** [on X](https://x.com/ali_shair_swe/status/2131867280711843931) or [here on GitHub](docs/demo.mp4). It shows a real search, from the website to the
+**Watch the demo (2 min):** [on X](https://x.com/ali_shair_swe/status/2131867280711843931) or [download the video](https://github.com/alishair7071/findaly/raw/main/docs/demo.mp4). It shows a real search, from the website to the
 outreach email.
 
 **Contents:** [The problem](#the-problem) · [A real example](#a-real-example) · [How it works](#how-it-works) ·
