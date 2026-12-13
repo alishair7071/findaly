@@ -139,6 +139,9 @@ export function mainText(markdown: string): string {
     .join(' ');
 }
 
+/** Nobody behind these addresses buys anything, and the last ones are only examples in a form. */
+const NOT_FOR_FOUNDERS =
+  /^(no-?reply|do-?not-?reply|privacy|legal|abuse|security|dpo|gdpr|dmca|copyright|billing|invoices?|jobs|careers|hr|recruiting|unsubscribe|you|your-?name|name|user|example|email|jane\.?doe|john\.?doe)@/;
 const SHARED_INBOX = /^(hello|hi|contact|info|sales|team|support|partnerships?|business|founders?|press|office)@/i;
 
 /** "jane@" and "jane.lee@" belong to Jane Lee. */
@@ -152,7 +155,7 @@ export function publicEmail(page: string, domain: string | null, person?: string
   if (!domain) return null;
   const found = [...page.matchAll(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi)]
     .map((match) => match[0].toLowerCase())
-    .filter((email) => domainOf(email.split('@')[1]) === domain && !/^(no-?reply|privacy|legal|abuse|security)@/.test(email));
+    .filter((email) => domainOf(email.split('@')[1]) === domain && !NOT_FOR_FOUNDERS.test(email));
   return found.find((email) => isEmailOf(email, person)) ?? found.find((email) => SHARED_INBOX.test(email)) ?? found[0] ?? null;
 }
 

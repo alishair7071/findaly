@@ -23,8 +23,13 @@ export interface Customer {
     why: string;
     quote: string | null;
     email: string | null;
+    emailUrl?: string | null;
+    phone?: string | null;
+    linkedin?: string | null;
+    x?: string | null;
+    emailSearched?: boolean;
     contactUrl?: string | null;
-    contact?: { name: string; role: string; url: string } | null;
+    contact?: { name: string; role: string; url: string; linkedin?: string | null } | null;
   } | null;
   rank: number | null;
   message: Message | null;
@@ -33,7 +38,7 @@ export interface Customer {
 export type MessageStatus = 'draft' | 'sent' | 'replied';
 
 export interface Message {
-  kind: 'email' | 'reply';
+  kind: 'email' | 'reply' | 'linkedin';
   status: MessageStatus;
   to: string | null;
   subject: string;

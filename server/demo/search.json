@@ -125,7 +125,7 @@
  },
  "competitors": [
   {
-   "id": "bc76ed06-d682-40ee-9c4a-c74e1879ac13",
+   "id": "2ff7f1a1-8e0b-4f7a-9768-bdd395596801",
    "name": "Firecrawl",
    "website": "https://firecrawl.dev",
    "description": "Web scraping and search API turning pages into Markdown or JSON for AI.",
@@ -133,7 +133,7 @@
    "removed": false
   },
   {
-   "id": "0ff0c6aa-40cb-465f-907a-da36114f368b",
+   "id": "edf08992-27d3-4cad-8d8e-7380a84a6611",
    "name": "Apify",
    "website": "https://apify.com",
    "description": "Web scraping and automation platform with a marketplace of serverless scraping tools.",
@@ -141,7 +141,7 @@
    "removed": false
   },
   {
-   "id": "7acbb176-7a5b-40e8-87b2-fa41767235de",
+   "id": "51025060-e43d-41be-9af3-d720f5d6dd88",
    "name": "Context.dev",
    "website": "https://context.dev",
    "description": "Web data API for AI agents to scrape, search and crawl.",
@@ -149,7 +149,7 @@
    "removed": false
   },
   {
-   "id": "b8d5542b-3ff3-41f1-b277-b71b7040a87c",
+   "id": "1c816cbf-ac1a-4a5d-9731-3d1c935b4dda",
    "name": "ScrapingBee",
    "website": "https://www.scrapingbee.com",
    "description": "Web scraping API with JavaScript rendering and proxy handling.",
@@ -157,7 +157,7 @@
    "removed": false
   },
   {
-   "id": "60a0a598-4fef-460e-8509-d42aa61f3fb5",
+   "id": "fe4ddd4e-cb1d-405f-864b-fda17ae12238",
    "name": "Oxylabs",
    "website": "https://oxylabs.io",
    "description": "Web Scraper API for AI agents with CAPTCHA and JavaScript rendering handled.",
@@ -167,7 +167,7 @@
  ],
  "customers": [
   {
-   "id": "f421508e-ec61-4638-a8f9-ae2a3ac30240",
+   "id": "e5612af5-797c-496b-a9a6-f1e1e84ed9a6",
    "kind": "company",
    "name": "Reo-dev",
    "website": "https://www.reo.dev",
@@ -191,16 +191,23 @@
     "what": "Sells developer buying-intent data and AI outbound tools to sales teams",
     "why": "It enriches company websites with Firecrawl for buying signals, so it needs web page data at scale.",
     "quote": null,
-    "email": null,
+    "email": "support@reo.dev",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://www.reo.dev/privacy-policy"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/reo-dev",
+    "x": "https://x.com/ReoDotDev",
+    "emailUrl": "https://www.reo.dev/privacy-policy"
    },
    "score": 75,
    "rank": 1,
    "message": null
   },
   {
-   "id": "5cad0317-3335-4ad8-92c7-6a0dd67dc526",
+   "id": "659021f3-325e-4cda-a285-65b319b313ae",
    "kind": "company",
    "name": "Nascent",
    "website": "https://nascentmarkets.xyz",
@@ -228,10 +235,15 @@
     "email": null,
     "teamUrl": "https://nascentmarkets.xyz/who-we-are",
     "contactUrl": null,
+    "infoUrls": [],
+    "phone": null,
+    "linkedin": null,
+    "x": null,
     "contact": {
      "name": "Dan Elitzer",
      "role": "Co-Founder",
-     "url": "https://www.linkedin.com/in/delitzer"
+     "url": "https://www.linkedin.com/in/delitzer",
+     "linkedin": "https://www.linkedin.com/in/delitzer"
     }
    },
    "score": 75,
@@ -239,7 +251,7 @@
    "message": null
   },
   {
-   "id": "96e04e43-c7bb-40b2-a3c9-e3b6c50f59bf",
+   "id": "b1360e56-5449-4e7c-aeea-236942e795ef",
    "kind": "company",
    "name": "Seon",
    "website": "https://seon.io",
@@ -264,13 +276,19 @@
     "what": "Fraud prevention platform that stops automated attacks",
     "why": "It is hiring to build web scraping, so it needs web data collection.",
     "quote": null,
-    "email": null,
+    "email": "support@seon.io",
     "teamUrl": "https://seon.io/about-us/",
     "contactUrl": "https://seon.io/contact-us/",
+    "infoUrls": [],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/seon-tech",
+    "x": "https://x.com/seon_tech",
+    "emailUrl": "https://seon.io/contact-us/",
     "contact": {
      "name": "Mitch Lewandowski",
      "role": "Chief Technology Officer",
-     "url": "https://seon.io/about-us/"
+     "url": "https://seon.io/about-us/",
+     "linkedin": null
     }
    },
    "score": 75,
@@ -278,7 +296,7 @@
    "message": null
   },
   {
-   "id": "be5f97c3-12ec-4eb5-ba7d-914e2fb9afaf",
+   "id": "b0776a66-88c5-43eb-99e2-135e16694e6c",
    "kind": "company",
    "name": "Credal",
    "website": "https://credal.ai",
@@ -305,10 +323,17 @@
     "email": null,
     "teamUrl": null,
     "contactUrl": null,
+    "infoUrls": [
+     "https://credal.ai/policies/terms-and-conditions"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/credal-ai",
+    "x": "https://x.com/credal_ai",
     "contact": {
      "name": "Ravin Thambapillai",
      "role": "Co-Founder & CEO",
-     "url": "https://credal.ai/team"
+     "url": "https://credal.ai/team",
+     "linkedin": "https://www.linkedin.com/in/ai-security"
     }
    },
    "score": 75,
@@ -316,7 +341,7 @@
    "message": null
   },
   {
-   "id": "32ec4adc-d1f8-4367-bb50-6fc0e9cd213e",
+   "id": "3aac937d-45ea-4161-b3e2-b3eb5c398e9c",
    "kind": "company",
    "name": "Supermemory",
    "website": "https://supermemory.ai",
@@ -343,10 +368,18 @@
     "email": null,
     "teamUrl": "https://supermemory.ai/about/",
     "contactUrl": null,
+    "infoUrls": [
+     "https://supermemory.ai/privacy/",
+     "https://supermemory.ai/terms/"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/supermemory",
+    "x": "https://x.com/supermemory",
     "contact": {
      "name": "Dhravya Shah",
      "role": "founder",
-     "url": "https://supermemory.ai/about/"
+     "url": "https://supermemory.ai/about/",
+     "linkedin": null
     }
    },
    "score": 75,
@@ -354,7 +387,7 @@
    "message": null
   },
   {
-   "id": "892f6007-9dc9-4947-adbf-29fc8997bc42",
+   "id": "6b0cf4aa-23fd-4a8e-9bc7-57281e0702a3",
    "kind": "company",
    "name": "Stack AI",
    "website": "https://stackai.com",
@@ -381,10 +414,19 @@
     "email": null,
     "teamUrl": null,
     "contactUrl": null,
+    "infoUrls": [
+     "https://stackai.com/privacy",
+     "https://www.stackai.com/privacy",
+     "https://stackai.com/terms-of-service"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/stackai",
+    "x": "https://x.com/StackAI",
     "contact": {
      "name": "Bernardo Aceituno",
      "role": "Founder & CEO",
-     "url": "http://fundbat.com/founder/bernardo-aceituno/"
+     "url": "http://fundbat.com/founder/bernardo-aceituno/",
+     "linkedin": null
     }
    },
    "score": 70,
@@ -392,7 +434,7 @@
    "message": null
   },
   {
-   "id": "9d5ceaaa-9acc-4977-a597-c9753964cb6d",
+   "id": "c2596e89-dea1-4684-94c5-099004eb1db4",
    "kind": "company",
    "name": "SiteGPT",
    "website": "https://sitegpt.ai",
@@ -419,18 +461,27 @@
     "email": "bhanu@sitegpt.ai",
     "teamUrl": null,
     "contactUrl": "https://sitegpt.ai/contact-us",
+    "infoUrls": [
+     "https://sitegpt.ai/legal/privacy",
+     "https://sitegpt.ai/legal/terms"
+    ],
+    "phone": null,
+    "linkedin": null,
+    "x": "https://x.com/SiteGPT",
     "contact": {
      "name": "Bhanu Teja Pachipulusu",
      "role": "Founder and CEO",
-     "url": "https://www.founderland.ai/founder/bhanu"
-    }
+     "url": "https://www.founderland.ai/founder/bhanu",
+     "linkedin": null
+    },
+    "emailUrl": "https://sitegpt.ai"
    },
    "score": 70,
    "rank": 7,
    "message": null
   },
   {
-   "id": "b6d74a97-7718-40ad-9cda-39ac5bf766da",
+   "id": "907cfaf7-6425-46d4-a485-1d71b2342fd9",
    "kind": "company",
    "name": "Retell",
    "website": "https://retellai.com",
@@ -454,21 +505,30 @@
     "what": "Builds AI voice agents for contact centers and customer service",
     "why": "It builds knowledge bases from customer websites, so it needs clean web page text.",
     "quote": null,
-    "email": null,
+    "email": "support@retellai.com",
     "teamUrl": "https://retellai.com/about-us",
     "contactUrl": null,
+    "infoUrls": [
+     "https://retellai.com/legal/privacy-policy",
+     "https://retellai.com/legal/terms-of-service"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/retellai",
+    "x": "https://x.com/retellai",
     "contact": {
      "name": "Bing Wu",
      "role": "CEO",
-     "url": "https://retellai.com/about-us"
-    }
+     "url": "https://retellai.com/about-us",
+     "linkedin": null
+    },
+    "emailUrl": "https://retellai.com/legal/privacy-policy"
    },
    "score": 65,
    "rank": 8,
    "message": null
   },
   {
-   "id": "15ffc130-2adf-4337-a349-81f75dfff097",
+   "id": "1e59cea0-7e10-4058-815c-6574dc12cb8d",
    "kind": "person",
    "name": "pipboyguy",
    "website": null,
@@ -494,7 +554,7 @@
    "message": null
   },
   {
-   "id": "48660114-28d2-4bb8-bc50-885fbddbaf39",
+   "id": "cc2f9703-14a1-47aa-b7d1-c89145d06410",
    "kind": "person",
    "name": "Someone in r/automation",
    "website": null,
@@ -520,7 +580,7 @@
    "message": null
   },
   {
-   "id": "2c966719-d6e1-406f-bfc5-fbbd569cfa2f",
+   "id": "339248e2-cd61-4d74-a569-55040f50ea6c",
    "kind": "person",
    "name": "Someone in r/apify",
    "website": null,
@@ -546,7 +606,7 @@
    "message": null
   },
   {
-   "id": "2f607210-84f3-4cf4-8c35-ab6a2ebcdb24",
+   "id": "d686dd09-9c8f-4d5c-9cdb-1205f8263f9d",
    "kind": "company",
    "name": "DropContent",
    "website": "https://dropcontent.co",
@@ -573,10 +633,19 @@
     "email": null,
     "teamUrl": "https://dropcontent.co/about",
     "contactUrl": null,
+    "infoUrls": [
+     "https://dropcontent.co/support",
+     "https://dropcontent.co/privacy",
+     "https://dropcontent.co/terms"
+    ],
+    "phone": null,
+    "linkedin": null,
+    "x": null,
     "contact": {
      "name": "Casey Sullivan",
      "role": "Founder & CEO",
-     "url": "https://dropcontent.co/about"
+     "url": "https://dropcontent.co/about",
+     "linkedin": "https://www.linkedin.com/in/caseysullivan"
     }
    },
    "score": 55,
@@ -584,7 +653,7 @@
    "message": null
   },
   {
-   "id": "afa4d5e1-af48-4075-b4e8-7dbe8221f960",
+   "id": "7da23074-28ab-4abf-990a-e2d50faf94a9",
    "kind": "company",
    "name": "Jottler",
    "website": "https://jottler.co",
@@ -610,14 +679,22 @@
     "quote": "Every article is built on real data from 14+ crawled sources",
     "email": "support@jottler.co",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://jottler.co/privacy",
+     "https://jottler.co/terms"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/jottler",
+    "x": null,
+    "emailUrl": "https://jottler.co"
    },
    "score": 55,
    "rank": 13,
    "message": null
   },
   {
-   "id": "54af06c5-2dd2-40c5-9d04-877478b7bd37",
+   "id": "44f3c758-6ed7-445f-84ad-fb8f4481f286",
    "kind": "company",
    "name": "Rixx",
    "website": "https://rixx.app",
@@ -644,10 +721,19 @@
     "email": "support@rixx.app",
     "teamUrl": "https://rixx.app/about",
     "contactUrl": "https://rixx.app/contact",
+    "infoUrls": [
+     "https://rixx.app/privacy",
+     "https://rixx.app/terms"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/rixxhq",
+    "x": "https://x.com/rixxApp",
+    "emailUrl": "https://rixx.app/about",
     "contact": {
      "name": "Hitendra Singh Choudhary",
      "role": "Founder",
-     "url": "https://rixx.app/about"
+     "url": "https://rixx.app/about",
+     "linkedin": null
     }
    },
    "score": 50,
@@ -655,7 +741,7 @@
    "message": null
   },
   {
-   "id": "ec8dae43-c691-4222-a49a-5f49e5b69b0c",
+   "id": "b4d67941-bc9b-4701-ac8f-2d069ddf1567",
    "kind": "company",
    "name": "Minimal",
    "website": null,
@@ -681,14 +767,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 50,
    "rank": 15,
    "message": null
   },
   {
-   "id": "885cb2c1-b4fd-4df7-95e5-ab182abb9f5f",
+   "id": "c07c18cd-e068-415c-aba9-26d35a4f4514",
    "kind": "company",
    "name": "Athena Intelligence",
    "website": null,
@@ -714,14 +801,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 50,
    "rank": 16,
    "message": null
   },
   {
-   "id": "9315f540-c2ab-4235-ae54-5be15c4d5b6b",
+   "id": "0ee206d9-2a32-44c1-8330-a3b7580faeea",
    "kind": "company",
    "name": "OutBlog",
    "website": "https://www.outblogai.com",
@@ -747,14 +835,22 @@
     "quote": "OutBlog researches the keywords your customers search for, writes the articles, and publishes them to your website",
     "email": "support@outblogai.com",
     "teamUrl": "https://www.outblogai.com/about/",
-    "contactUrl": "https://www.outblogai.com/contact/"
+    "contactUrl": "https://www.outblogai.com/contact/",
+    "infoUrls": [
+     "https://www.outblogai.com/privacy/",
+     "https://www.outblogai.com/terms/"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/outblog-ai",
+    "x": "https://x.com/itsoutblogai",
+    "emailUrl": "https://www.outblogai.com/about/"
    },
    "score": 50,
    "rank": 17,
    "message": null
   },
   {
-   "id": "a2b2ffd5-890f-452d-b4dc-90c71184f2cb",
+   "id": "a8323f7e-b113-4e1e-aeef-192ea8df9173",
    "kind": "company",
    "name": "Delphi",
    "website": null,
@@ -780,14 +876,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 45,
    "rank": 18,
    "message": null
   },
   {
-   "id": "7ab15abd-478e-4ccb-a41e-1c53e927239a",
+   "id": "4ab743f3-d356-4e4a-a1e3-9a6886f2ffb0",
    "kind": "company",
    "name": "Dub",
    "website": null,
@@ -813,14 +910,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 45,
    "rank": 19,
    "message": null
   },
   {
-   "id": "5e5b1ebc-d9dc-4ba3-8821-02b230fab0b3",
+   "id": "fdda4cb1-343c-4f97-95b2-d7d09acf62c4",
    "kind": "company",
    "name": "Creuto",
    "website": "https://creuto.com",
@@ -846,14 +944,22 @@
     "quote": null,
     "email": "hello@creuto.com",
     "teamUrl": "https://creuto.com/about",
-    "contactUrl": "https://creuto.com/contact"
+    "contactUrl": "https://creuto.com/contact",
+    "infoUrls": [
+     "https://creuto.com/privacy-policy",
+     "https://creuto.com/terms-and-conditions"
+    ],
+    "phone": "+919114827333",
+    "linkedin": "https://www.linkedin.com/company/creuto",
+    "x": "https://x.com/Creutohq",
+    "emailUrl": "https://creuto.com"
    },
    "score": 45,
    "rank": 20,
    "message": null
   },
   {
-   "id": "1ad9b4fd-cab8-4822-9d7a-ec289deb685a",
+   "id": "19c09999-5890-4014-a657-07408b926f32",
    "kind": "company",
    "name": "Wordiva",
    "website": "https://wordiva.ai",
@@ -877,16 +983,24 @@
     "what": "AI agent that writes SEO blog articles and publishes them to blogs.",
     "why": "Its crawler scans customer websites and it writes SEO articles, so it needs clean web page data.",
     "quote": "Our crawler scans your website, extracts your USP, identifies your ICP, compiles custom tone profiles",
-    "email": null,
+    "email": "hello@wordiva.ai",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://wordiva.ai/privacy",
+     "https://wordiva.ai/terms"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/wordiva-ai",
+    "x": "https://x.com/wordivaai",
+    "emailUrl": "https://wordiva.ai/privacy"
    },
    "score": 45,
    "rank": 21,
    "message": null
   },
   {
-   "id": "3612a170-5ae8-4da3-a7b1-9b060ba58be9",
+   "id": "95bd0026-9369-412b-98ce-2acc8d7a4ce1",
    "kind": "company",
    "name": "Helio",
    "website": "https://www.helio.im",
@@ -912,14 +1026,22 @@
     "quote": "Track your competitors",
     "email": "hello@helio.im",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://www.helio.im/legal/privacy/",
+     "https://www.helio.im/legal/terms/"
+    ],
+    "phone": null,
+    "linkedin": null,
+    "x": null,
+    "emailUrl": "https://www.helio.im"
    },
    "score": 45,
    "rank": 22,
    "message": null
   },
   {
-   "id": "27a9eba4-91e0-4cfd-a103-d89697ff0e59",
+   "id": "b970f5a0-7499-4ba4-a9a6-7005a3edff8b",
    "kind": "company",
    "name": "ContentBeast",
    "website": "https://contentbeast.com",
@@ -943,16 +1065,25 @@
     "what": "AI blog writer that creates and auto-publishes SEO articles to websites.",
     "why": "It finds keywords from real search behavior and scans sites, so it needs live search and page data.",
     "quote": "High-intent keywords identified from real search behavior.",
-    "email": null,
+    "email": "support@contentbeast.com",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://contentbeast.com/support",
+     "https://contentbeast.com/privacy",
+     "https://contentbeast.com/terms"
+    ],
+    "phone": null,
+    "linkedin": null,
+    "x": null,
+    "emailUrl": "https://contentbeast.com/support"
    },
    "score": 45,
    "rank": 23,
    "message": null
   },
   {
-   "id": "79fafc6e-f528-4c9b-af6c-d33c4e9d7613",
+   "id": "161e2d6d-755b-4e27-af16-d2881a41b6c5",
    "kind": "company",
    "name": "Botpress",
    "website": null,
@@ -978,7 +1109,7 @@
    "message": null
   },
   {
-   "id": "67966e74-d6f0-415e-94c1-1665af4945ea",
+   "id": "55f961fd-de69-4375-ae37-6f99c690cf20",
    "kind": "company",
    "name": "amotivv",
    "website": null,
@@ -1004,7 +1135,7 @@
    "message": null
   },
   {
-   "id": "e641faca-471b-433b-a104-46f587c7db31",
+   "id": "ae682d95-7d63-41e8-a37c-12870cd4b503",
    "kind": "company",
    "name": "11x",
    "website": null,
@@ -1030,7 +1161,7 @@
    "message": null
   },
   {
-   "id": "1bd9612b-e2c6-4609-976b-4826c0319c97",
+   "id": "cbd1df00-1532-452a-baf3-3ca911f9f8bc",
    "kind": "company",
    "name": "Cargo",
    "website": null,
@@ -1056,7 +1187,7 @@
    "message": null
   },
   {
-   "id": "2e7aeb3f-2578-45fe-b3d1-6408ed318452",
+   "id": "8704b45b-770d-4caf-b31e-0a976e51c117",
    "kind": "company",
    "name": "Relevan",
    "website": null,
@@ -1082,7 +1213,7 @@
    "message": null
   },
   {
-   "id": "29c3005c-246a-42e4-b214-03ddb6e26c00",
+   "id": "d054812b-c6b3-434f-bcc9-7fde14185655",
    "kind": "company",
    "name": "Gamma",
    "website": null,
@@ -1108,7 +1239,7 @@
    "message": null
   },
   {
-   "id": "d262e256-efd5-4800-9515-dbf67bceec65",
+   "id": "70f72250-f065-4c5a-b402-d64142b93115",
    "kind": "company",
    "name": "Replit",
    "website": null,
@@ -1134,7 +1265,7 @@
    "message": null
   },
   {
-   "id": "75679b8f-8d3b-444c-8c2c-c0e947770aca",
+   "id": "3d2fe7e1-5f88-4cb3-9437-4d0a14def188",
    "kind": "company",
    "name": "Comp AI",
    "website": null,
@@ -1160,7 +1291,7 @@
    "message": null
   },
   {
-   "id": "b199299b-560d-4c8f-81f6-1b44d4d1f1af",
+   "id": "de1d25db-6909-4063-bfb3-51148e6f7442",
    "kind": "company",
    "name": "Squad",
    "website": null,
@@ -1186,7 +1317,7 @@
    "message": null
   },
   {
-   "id": "f7201fff-2bc5-4973-a7ef-5d8cdcefd031",
+   "id": "ecf0adba-65eb-4d9e-b9d0-228c93dc0819",
    "kind": "company",
    "name": "Sazabi",
    "website": null,
@@ -1212,7 +1343,7 @@
    "message": null
   },
   {
-   "id": "f54ef9a7-ed3d-44eb-bb9d-7afe23a826b8",
+   "id": "e3d87d91-7ce4-4a88-9bff-7749f43fd399",
    "kind": "company",
    "name": "Zero",
    "website": null,
@@ -1238,7 +1369,7 @@
    "message": null
   },
   {
-   "id": "253b8983-72b9-4c58-b8b7-a560f6c6dd8a",
+   "id": "3cee8dc9-083a-43cc-8d7b-0d2906846fc9",
    "kind": "company",
    "name": "Kustiq",
    "website": "https://kustiq.com",
@@ -1264,7 +1395,7 @@
    "message": null
   },
   {
-   "id": "9a22ba6d-1fa2-4bd6-bad3-341433d16e98",
+   "id": "e643c5c8-8157-45a9-9dd0-ef9bcea76037",
    "kind": "company",
    "name": "Engage Together",
    "website": null,
@@ -1290,7 +1421,7 @@
    "message": null
   },
   {
-   "id": "a306bae9-e493-471d-8cee-381bfac202ba",
+   "id": "d3601e73-6b7a-4d40-983c-55df4d500267",
    "kind": "company",
    "name": "MedProfile",
    "website": null,
@@ -1316,7 +1447,7 @@
    "message": null
   },
   {
-   "id": "e1d7d44e-b09c-40ad-bc35-c2758435be5d",
+   "id": "c0f6f2f4-7e0c-482f-a7db-7683ef4734ba",
    "kind": "company",
    "name": "Spoonbill",
    "website": null,
@@ -1342,7 +1473,7 @@
    "message": null
   },
   {
-   "id": "565e20df-c5c3-44c2-af8f-c7a2fa794154",
+   "id": "22f94012-92b7-41e9-a67e-6828bbdeea4c",
    "kind": "company",
    "name": "Contentful",
    "website": null,
@@ -1368,7 +1499,7 @@
    "message": null
   },
   {
-   "id": "e71f204c-db0e-4593-8378-878665f3d3ea",
+   "id": "94669cac-eb25-43ca-823e-b3a20bb8fc62",
    "kind": "company",
    "name": "Acai Travel",
    "website": null,
@@ -1394,7 +1525,7 @@
    "message": null
   },
   {
-   "id": "35fdcf81-a180-4f33-b93e-ff8b54c393cf",
+   "id": "3279c33b-ff82-43f7-b8e9-c293592a0726",
    "kind": "company",
    "name": "Elicit",
    "website": "https://elicit.com",
@@ -1420,7 +1551,7 @@
    "message": null
   },
   {
-   "id": "24570d18-9909-4f77-bf6c-ea0f0b77157e",
+   "id": "ab85a846-e548-4a55-b898-394f9a363cc7",
    "kind": "company",
    "name": "FireNova",
    "website": null,
@@ -1446,7 +1577,7 @@
    "message": null
   },
   {
-   "id": "94e65165-a8c5-44ae-8456-ec0811f3e11f",
+   "id": "cfeeac5c-2f17-4303-9ae8-126e67fdc52b",
    "kind": "company",
    "name": "Research Desk",
    "website": null,
@@ -1472,7 +1603,7 @@
    "message": null
   },
   {
-   "id": "d1b1be3b-8a1a-4a87-b990-8cb1a713f5f0",
+   "id": "ccbe8028-dd5d-4a5b-a3c6-2dbb022bc03d",
    "kind": "company",
    "name": "Researchly",
    "website": null,
@@ -1498,7 +1629,7 @@
    "message": null
   },
   {
-   "id": "a5a7705e-6b18-466c-ae5f-90def317d52c",
+   "id": "8ed8586f-00fa-4b79-bb8d-300f0d6e12c0",
    "kind": "company",
    "name": "AymarTech",
    "website": null,
@@ -1524,7 +1655,7 @@
    "message": null
   },
   {
-   "id": "d16d8b2e-87d5-498f-9e1d-33c3d62bef92",
+   "id": "5d79fa76-ce1f-420f-adfa-e7e0da60122a",
    "kind": "company",
    "name": "AvairAI",
    "website": null,
@@ -1550,7 +1681,7 @@
    "message": null
   },
   {
-   "id": "7de2d18c-63a2-41a9-b89a-132a559703c8",
+   "id": "b67e49aa-0a28-468a-b610-9e74eb7f2b85",
    "kind": "company",
    "name": "Gojiberry",
    "website": null,
@@ -1576,7 +1707,7 @@
    "message": null
   },
   {
-   "id": "68ef2b67-d000-4b7c-83d8-fa34af817d15",
+   "id": "6115eda3-327e-405d-97a7-e7deaba75fbe",
    "kind": "company",
    "name": "Adthena",
    "website": "https://adthena.com",
@@ -1610,14 +1741,21 @@
     "quote": null,
     "email": null,
     "teamUrl": "https://www.adthena.com/about/",
-    "contactUrl": "https://www.adthena.com/company/contact-us/"
+    "contactUrl": "https://www.adthena.com/company/contact-us/",
+    "infoUrls": [
+     "https://www.adthena.com/privacy-policy/",
+     "https://www.adthena.com/terms-and-conditions/"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/adthena",
+    "x": null
    },
    "score": 60,
    "rank": null,
    "message": null
   },
   {
-   "id": "9f84463a-ceef-4fd2-a30c-cef155a238a7",
+   "id": "fa9c44d1-6040-4e4a-a293-7ed1a16b38de",
    "kind": "company",
    "name": "Source.ai",
    "website": "https://source.ai",
@@ -1644,14 +1782,21 @@
     "quote": null,
     "email": "hello@source.ai",
     "teamUrl": "https://source.ai/about",
-    "contactUrl": "https://source.ai/contacts"
+    "contactUrl": "https://source.ai/contacts",
+    "infoUrls": [
+     "https://source.ai/privacy-policy"
+    ],
+    "phone": null,
+    "linkedin": "https://www.linkedin.com/company/source-ecosystem",
+    "x": null,
+    "emailUrl": "https://source.ai"
    },
    "score": 50,
    "rank": null,
    "message": null
   },
   {
-   "id": "8a4f4bb5-b46c-45c6-9acd-30643a55b9e8",
+   "id": "556db371-88e5-488d-94d7-a7e6a6e5928f",
    "kind": "person",
    "name": "Someone in r/webdev",
    "website": null,
@@ -1677,7 +1822,7 @@
    "message": null
   },
   {
-   "id": "061dfdb7-f583-482f-aa98-5e563c544047",
+   "id": "451dc441-a9f3-47fc-be82-4282bcae8820",
    "kind": "company",
    "name": "Intercom",
    "website": "https://intercom.com",
@@ -1703,14 +1848,18 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": "https://intercom.com/contact-sales"
+    "contactUrl": "https://intercom.com/contact-sales",
+    "infoUrls": [],
+    "phone": null,
+    "linkedin": null,
+    "x": null
    },
    "score": 45,
    "rank": null,
    "message": null
   },
   {
-   "id": "cb58838a-7c09-40e3-8ff4-5ce1bb5f01a1",
+   "id": "61b6874f-c833-44c3-9767-1efa541fd0c9",
    "kind": "company",
    "name": "Answer HQ",
    "website": null,
@@ -1736,14 +1885,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 40,
    "rank": null,
    "message": null
   },
   {
-   "id": "967be5fe-5fa6-46dc-9f3e-ab4a0759fb96",
+   "id": "fa504a13-99e3-49b4-b756-d4c4d5ff2b69",
    "kind": "company",
    "name": "nativeWP",
    "website": "https://nativewp.app",
@@ -1769,14 +1919,22 @@
     "quote": null,
     "email": "support@nativewp.app",
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": [
+     "https://nativewp.app/privacy",
+     "https://nativewp.app/terms"
+    ],
+    "phone": null,
+    "linkedin": null,
+    "x": null,
+    "emailUrl": "https://nativewp.app"
    },
    "score": 30,
    "rank": null,
    "message": null
   },
   {
-   "id": "6679a902-33b0-4f0a-8126-ae705fab9cc0",
+   "id": "222d9159-21cb-4c3d-8661-ceff97758282",
    "kind": "company",
    "name": "Orange Slice",
    "website": "https://www.orangeslice.ai",
@@ -1802,7 +1960,7 @@
    "message": null
   },
   {
-   "id": "8de2173e-c2da-4ed8-9191-4fc0983c9c21",
+   "id": "c58c6cdc-4265-4ed3-9b4b-e397693fc1d1",
    "kind": "person",
    "name": "Forsaken-Bobcat4065",
    "website": null,
@@ -1828,7 +1986,7 @@
    "message": null
   },
   {
-   "id": "8cca39d4-b1f1-44e0-9089-99332b38a0ee",
+   "id": "cdf5e1bd-9477-4972-9a88-4328ae7811cb",
    "kind": "company",
    "name": "Folk",
    "website": "https://www.folk.com",
@@ -1854,7 +2012,7 @@
    "message": null
   },
   {
-   "id": "11d9b276-cca2-49f1-8175-a130d9a9af81",
+   "id": "cff8cc9b-be1d-4f50-bc81-bf7b2eb4ba83",
    "kind": "company",
    "name": "Toba",
    "website": null,
@@ -1880,14 +2038,15 @@
     "quote": null,
     "email": null,
     "teamUrl": null,
-    "contactUrl": null
+    "contactUrl": null,
+    "infoUrls": []
    },
    "score": 15,
    "rank": null,
    "message": null
   },
   {
-   "id": "e877d48a-6e72-4972-80b0-95bce942f6d0",
+   "id": "b56d4f00-aed1-44f8-830f-b2f15dcad956",
    "kind": "company",
    "name": "Groupon",
    "website": null,
@@ -1913,7 +2072,7 @@
    "message": null
   },
   {
-   "id": "a5621d8f-ce05-48e0-8fcb-d8a527bc947a",
+   "id": "4f7540ad-0ed4-4d38-810b-7b8bea6a95b0",
    "kind": "company",
    "name": "EU",
    "website": null,
@@ -1939,7 +2098,7 @@
    "message": null
   },
   {
-   "id": "7f8889b7-2f23-49d9-8363-c331c8c3b4f6",
+   "id": "e31d1ac1-c4b0-47b8-bd4c-8be9abf32a5c",
    "kind": "company",
    "name": "Granola",
    "website": null,
@@ -1965,7 +2124,7 @@
    "message": null
   },
   {
-   "id": "f43034ce-63ac-4f25-bd96-33b99e460c1c",
+   "id": "0a37c9d3-66b4-41ee-85b6-7c2fc75d0cbf",
    "kind": "company",
    "name": "Lovable",
    "website": null,
@@ -1994,17 +2153,15 @@
  "notes": [],
  "usage": {
   "web": {
-   "credits": 18,
-   "searches": 1,
-   "scrapes": 2
+   "credits": 14,
+   "searches": 0,
+   "scrapes": 13
   },
   "llm": {
-   "calls": 6,
-   "models": [
-    "anthropic/claude-haiku-5-5"
-   ]
+   "calls": 0,
+   "models": []
   }
  },
  "error": null,
- "createdAt": "2026-12-12T23:21:40.838Z"
+ "createdAt": "2026-12-12T23:59:19.500Z"
 }

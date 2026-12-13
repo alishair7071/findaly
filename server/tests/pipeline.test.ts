@@ -8,6 +8,7 @@ import { companyFromJob } from '../src/pipeline/sources/hiringPosts.js';
 import { judge, likelyWebsites } from '../src/pipeline/researchCustomers.js';
 import { fit } from '../src/services/askInParts.js';
 import { findProblem } from '../src/pipeline/writeMessage.js';
+import { addDetails, emailInHits, linkedinInHits, personLinkedin, phoneOn } from '../src/pipeline/contactDetails.js';
 import { checkContact, contactPages, realWebsite } from '../src/pipeline/findContacts.js';
 import { threadDate } from '../src/pipeline/postDate.js';
 import { isOld } from '../src/pipeline/sources/publicComplaints.js';
@@ -277,7 +278,30 @@ describe('contacts', () => {
   });
   it('finds the team and contact pages of the same website only', () => {
     const home = '[Us](/about) [Blog](/blog/about-us-now) [Talk](https://www.acme.com/contact) [Other](https://other.com/team)';
-    expect(contactPages(home, 'https://acme.com')).toEqual({ team: 'https://acme.com/about', contact: 'https://www.acme.com/contact' });
+    expect(contactPages(home, 'https://acme.com')).toEqual({ team: 'https://acme.com/about', contact: 'https://www.acme.com/contact', info: [] });
+  });
+  it('collects only details that belong to the company', () => {
+    const research = { what: '', why: '', quote: null, email: null, contact: { name: 'Jane Lee', role: 'CEO', url: '' } };
+    const markdown =
+      '[Email us](mailto:hello@acme.com) [Call](tel:+1-555-010-9999) [in](https://www.linkedin.com/company/acme-inc/) ' +
+      '[client](https://www.linkedin.com/company/globex) [x](https://twitter.com/globex) [x](https://x.com/acmehq) [Jane](https://linkedin.com/in/janelee-9)';
+    addDetails(research, [{ url: 'https://acme.com/contact', markdown }], 'https://acme.com', 'Acme');
+    expect(research).toMatchObject({
+      email: 'hello@acme.com', emailUrl: 'https://acme.com/contact', phone: '+1-555-010-9999',
+      linkedin: 'https://www.linkedin.com/company/acme-inc', x: 'https://x.com/acmehq',
+      contact: { linkedin: 'https://www.linkedin.com/in/janelee-9' },
+    });
+    expect(phoneOn('Order 5550109999')).toBeNull();
+    expect(personLinkedin(['https://linkedin.com/in/sam-poe'], 'Jane Lee')).toBeNull();
+  });
+  it('never takes an email from a database that guesses, or from another company', () => {
+    const hit = (url: string, markdown: string) => ({ url, markdown });
+    expect(emailInHits([hit('https://rocketreach.co/jane', 'jane@acme.com')], 'https://acme.com')).toBeNull();
+    expect(emailInHits([hit('https://news.com/a', 'jane@other.com')], 'https://acme.com')).toBeNull();
+    expect(emailInHits([hit('https://news.com/a', 'info@acme.com'), hit('https://b.com/', 'Write to jane@acme.com')], 'https://acme.com', 'Jane Lee'))
+      .toEqual({ email: 'jane@acme.com', url: 'https://b.com/' });
+    expect(linkedinInHits([hit('https://www.linkedin.com/in/ai-x', 'Jane Lee | LinkedIn. CEO at Acme')], 'Jane Lee', 'Acme')).toBe('https://www.linkedin.com/in/ai-x');
+    expect(linkedinInHits([hit('https://www.linkedin.com/in/ai-x', 'Jane Lee | LinkedIn. Nurse')], 'Jane Lee', 'Acme')).toBeNull();
   });
   it('prefers the published address of that person', () => {
     expect(publicEmail('hello@acme.com jane@acme.com', 'acme.com', 'Jane Lee')).toBe('jane@acme.com');

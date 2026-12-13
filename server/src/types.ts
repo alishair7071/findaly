@@ -75,7 +75,16 @@ export interface Research {
   /** Only an address the company publishes itself. Never guessed. */
   email: string | null;
   /** Pages of its website that may name its people and say how to reach them. */
+  /** The page that shows the email. */
+  emailUrl?: string | null;
+  phone?: string | null;
+  linkedin?: string | null;
+  x?: string | null;
+  /** The founder already paid for a search for the email, so it is not repeated. */
+  emailSearched?: boolean;
   teamUrl?: string | null;
+  /** Other pages that often show an email, such as privacy or support. */
+  infoUrls?: string[];
   contactUrl?: string | null;
   contact?: Contact | null;
 }
@@ -85,6 +94,7 @@ export interface Contact {
   name: string;
   role: string;
   url: string;
+  linkedin?: string | null;
 }
 
 export interface Customer {
@@ -110,7 +120,7 @@ export type MessageStatus = 'draft' | 'sent' | 'replied';
 
 /** Outreach written on request. `to` is only an address the company publishes, or one the founder typed. */
 export interface Message {
-  kind: 'email' | 'reply';
+  kind: 'email' | 'reply' | 'linkedin';
   /** Set by the founder, because Findaly never sends anything. */
   status: MessageStatus;
   to: string | null;

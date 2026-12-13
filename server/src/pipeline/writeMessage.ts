@@ -3,12 +3,15 @@ import { ask } from '../services/llm.js';
 import type { Customer, LlmUsage, Message, Product } from '../types.js';
 
 const schema = z.object({
-  subject: z.string().describe('Under 8 words, specific to them, no clickbait. Empty for a reply'),
+  subject: z.string().describe('Under 8 words, specific to them, no clickbait. Empty for a reply or a LinkedIn note'),
   body: z.string().describe('The message only: no greeting, no name at the end, no placeholders'),
 });
 
 /** Hidden advertising in a public thread is dishonest, and gets founders banned. */
 const OPEN_ABOUT_IT = /\b(?:I|we)(?:['’]m|['’]re| am| are)?\s+(?:the\s+founder|build|built|building|work|made|make)/i;
+
+/** The longest note LinkedIn accepts with an invitation. */
+const NOTE_LENGTH = 300;
 
 /** Who signs the message. Guests have no profile, so they fill in their own name. */
 export interface Sender {
@@ -18,7 +21,7 @@ export interface Sender {
 
 /**
  * Writes one message when the founder asks for it. Nothing is ever sent by Findaly.
- * Companies get an email. People who asked in public get a reply for that thread.
+ * Companies get an email, or a short note for LinkedIn. People who asked in public get a reply for that thread.
  */
 export async function writeMessage(
   customer: Customer,
@@ -26,16 +29,22 @@ export async function writeMessage(
   sender: Sender | null,
   previous: string | null,
   usage: LlmUsage,
+  forLinkedin = false,
 ): Promise<Message> {
   const isReply = customer.kind === 'person';
+  const kind = isReply ? 'reply' : forLinkedin ? 'linkedin' : 'email';
+  const hello = `Hi ${firstName(customer) ?? `${customer.name} team`},`;
   const facts = factsFor(customer, product);
   const prompt =
-    `${isReply ? 'Write a public reply to this person in the thread.' : 'Write a first email to this company.'} ` +
+    `${{ reply: 'Write a public reply to this person in the thread.', linkedin: 'Write a short LinkedIn note to this person.', email: 'Write a first email to this company.' }[kind]} ` +
     `It comes from the founder of ${product.name}.\n\n${facts}\n\n` +
     'Rules:\n' +
     (isReply
       ? '- Answer their problem first, then say "I\'m building ' +
         `${product.name}" and how it could help with exactly that.\n- At most 60 words.\n`
+      : kind === 'linkedin'
+      ? '- Name one specific thing their company does, then say in a few words what ' +
+        `${product.name} could do for it. End with one small question.\n- At most 35 words and 220 characters, in one paragraph.\n`
       : '- Start with one specific thing they do, and where you read it.\n' +
         `- Then say in one sentence what ${product.name} would do for exactly that.\n` +
         '- End with one small, easy question.\n- At most 90 words, in 3 short paragraphs with an empty line between them.\n') +
@@ -49,17 +58,19 @@ export async function writeMessage(
   for (let attempt = 0; attempt < 2; attempt++) {
     const answer = await ask(schema, () => prompt + problem, usage);
     const body = answer.body.replace(/\s*—\s*/g, ', ').trim();
-    const subject = isReply ? '' : answer.subject.replace(/\s*—\s*/g, ', ').trim();
+    const note = `${hello} ${body}`;
+    const subject = kind !== 'email' ? '' : answer.subject.replace(/\s*—\s*/g, ', ').trim();
     const wrong =
       findProblem(`${subject}\n${body}`, facts) ??
-      (isReply && !OPEN_ABOUT_IT.test(body) ? `it must say openly "I'm building ${product.name}"` : null);
+      (isReply && !OPEN_ABOUT_IT.test(body) ? `it must say openly "I'm building ${product.name}"` : null) ??
+      (kind === 'linkedin' && note.length > NOTE_LENGTH ? `it was ${note.length} characters long, and LinkedIn allows ${NOTE_LENGTH}` : null);
     if (!wrong) {
       return {
-        kind: isReply ? 'reply' : 'email',
+        kind,
         status: 'draft',
-        to: isReply ? null : (customer.research?.email ?? null),
+        to: kind !== 'email' ? null : (customer.research?.email ?? null),
         subject,
-        body: isReply ? body : `Hi ${firstName(customer) ?? `${customer.name} team`},\n\n${body}\n\n${signature(sender, product)}`,
+        body: kind === 'reply' ? body : kind === 'linkedin' ? note : `${hello}\n\n${body}\n\n${signature(sender, product)}`,
       };
     }
     problem = `\nYour last try was refused: ${wrong}. Write it again and fix that.`;

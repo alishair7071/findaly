@@ -44,7 +44,7 @@ export function OutreachPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle title="Outreach" text="Every email and reply you wrote, so you know who to follow up with." />
+      <PageTitle title="Outreach" text="Every message you wrote, so you know who to follow up with." />
       <Alert text={error} />
       {!messages && !error && <p className="text-soft">Loading…</p>}
       {messages?.length === 0 && (
@@ -68,7 +68,7 @@ export function OutreachPage() {
                   <h2 className="font-bold break-words">
                     {message.customer} <span className="font-normal text-soft">for {message.product}</span>
                   </h2>
-                  <p className="font-medium">{message.kind === 'reply' ? 'Public reply' : message.subject}</p>
+                  <p className="font-medium">{{ reply: 'Public reply', linkedin: 'LinkedIn message', email: message.subject }[message.kind]}</p>
                   <p className="line-clamp-2 text-sm text-soft">{openingOf(message.body)}</p>
                 </div>
                 <label className="flex items-center gap-2 text-sm text-soft">

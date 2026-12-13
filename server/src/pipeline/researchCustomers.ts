@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { askInParts } from '../services/askInParts.js';
 import type { Web } from '../services/olostep.js';
 import type { Customer, LlmUsage, Product } from '../types.js';
+import { addDetails } from './contactDetails.js';
 import { contactPages, realWebsite } from './findContacts.js';
 import { domainOf, findName, mainText, nameKey, plain, publicEmail, realQuote, safeWebsite } from '../utils/text.js';
 
@@ -37,6 +38,8 @@ interface Page {
   email: string | null;
   team?: string | null;
   contact?: string | null;
+  info?: string[];
+  home?: string;
 }
 
 /** Reads each company's own homepage with Olostep, then checks whether it really needs the product. */
@@ -89,7 +92,7 @@ async function readHomepage(customer: Customer, web: Web): Promise<Page> {
     if (home.length < 200 || !isNamedOn(home, customer.name)) continue;
     const text = (mainText(home) || plain(home)).slice(0, 2500);
     const own = realWebsite(home, website, customer.name);
-    return { customer, website: own, text, email: publicEmail(home, domainOf(own)), ...contactPages(home, own) };
+    return { customer, website: own, text, email: publicEmail(home, domainOf(own)), ...contactPages(home, own), home };
   }
   return { customer, website: null, text: '', email: null };
 }
@@ -130,9 +133,14 @@ export function judge(page: Page, answer: Answer): void {
     why: answer.why,
     quote,
     email: hasPage ? page.email : null,
+    emailUrl: hasPage && page.email ? page.website : null,
     teamUrl: hasPage ? page.team : null,
     contactUrl: hasPage ? page.contact : null,
+    infoUrls: hasPage ? page.info : [],
   };
+  if (hasPage && page.home && page.website) {
+    addDetails(customer.research, [{ url: page.website, markdown: page.home }], page.website, customer.name);
+  }
 
   // A company found only by web search has shown no sign of need yet, so its own site must prove it.
   const ownDomain = domainOf(customer.website);

@@ -192,7 +192,7 @@ async function work(run: Run): Promise<void> {
 /** Vercel ends the work after 5 minutes, so the search finishes before that. */
 const TIME_LIMIT = 270_000;
 /** The last step needs about this long. */
-const FOR_CONTACTS = 30_000;
+const FOR_CONTACTS = 45_000;
 /** A second search with its checks takes about this long. One round of research takes less. */
 const AGAIN_NEEDS = 110_000;
 const ROUND_NEEDS = 50_000;
@@ -203,7 +203,7 @@ const FIRST_SEARCHES = 3;
 /** Credits kept for reading websites. A company we cannot read is a company we cannot recommend. */
 const FOR_READING = 45;
 /** Credits that research leaves for finding people. */
-const FOR_PEOPLE = 15;
+const FOR_PEOPLE = 40;
 const searchesLeft = (web: Web) => Math.max(0, Math.floor((web.left - FOR_READING) / SEARCH_CREDITS));
 
 const RESEARCH_AT_ONCE = 26;

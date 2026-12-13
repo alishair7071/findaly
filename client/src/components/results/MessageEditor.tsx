@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, LoaderCircle, Mail, MessageSquare, RefreshCw } from 'lucide-react';
+import { Check, Copy, ExternalLink, LoaderCircle, Mail, MessageSquare, RefreshCw, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { api, messageOf } from '../../lib/api';
 import type { Customer, Message, MessageStatus } from '../../types';
@@ -13,11 +13,14 @@ interface Props {
 /** Writes a message only when the founder asks. The founder edits it and sends it from their own account. */
 export function MessageEditor({ searchId, customer, onChange }: Props) {
   const { message } = customer;
-  const [busy, setBusy] = useState(false);
+  /** What is being written now. */
+  const [busy, setBusy] = useState<'message' | 'linkedin' | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const path = `/searches/${searchId}/customers/${customer.id}/message`;
   const isReply = customer.kind === 'person';
+  const isNote = message?.kind === 'linkedin';
+  const profile = customer.research?.contact?.linkedin;
 
   const attempt = async (action: () => Promise<unknown>) => {
     setError('');
@@ -28,25 +31,39 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
     }
   };
 
-  const write = async () => {
-    setBusy(true);
-    await attempt(async () => onChange(await api<Message>(path, 'POST', { previous: message?.body ?? null })));
-    setBusy(false);
+  const write = async (linkedin: boolean) => {
+    setBusy(linkedin ? 'linkedin' : 'message');
+    // Only a message of the same kind is worth comparing with.
+    const previous = message && linkedin === isNote ? message.body : null;
+    await attempt(async () => onChange(await api<Message>(path, 'POST', { previous, linkedin })));
+    setBusy(null);
   };
 
   if (!message) {
     return (
       <div className="space-y-3">
-        <button type="button" className="btn" onClick={() => void write()} disabled={busy}>
-          {busy ? (
+        <div className="flex flex-wrap gap-2.5">
+        <button type="button" className="btn" onClick={() => void write(false)} disabled={busy !== null}>
+          {busy === 'message' ? (
             <LoaderCircle className="size-5 animate-spin" aria-hidden />
           ) : isReply ? (
             <MessageSquare className="size-5" aria-hidden />
           ) : (
             <Mail className="size-5" aria-hidden />
           )}
-          {busy ? 'Writing…' : isReply ? 'Write a reply' : 'Write outreach email'}
+          {busy === 'message' ? 'Writing…' : isReply ? 'Write a reply' : 'Write outreach email'}
         </button>
+        {profile && (
+          <button type="button" className="btn-quiet" onClick={() => void write(true)} disabled={busy !== null}>
+            {busy === 'linkedin' ? (
+              <LoaderCircle className="size-4 animate-spin" aria-hidden />
+            ) : (
+              <UserPlus className="size-4" aria-hidden />
+            )}
+            {busy === 'linkedin' ? 'Writing…' : 'Write LinkedIn message'}
+          </button>
+        )}
+        </div>
         <Alert text={error} />
       </div>
     );
@@ -67,7 +84,7 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
     void attempt(() => api(path, 'PATCH', { status }));
   };
   const copy = () =>
-    navigator.clipboard.writeText(isReply ? message.body : `${message.subject}\n\n${message.body}`).then(
+    navigator.clipboard.writeText(isReply || isNote ? message.body : `${message.subject}\n\n${message.body}`).then(
       () => setCopied(true),
       () => setError('Copying was blocked. Select the text and copy it yourself.'),
     );
@@ -82,13 +99,20 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
   return (
     <section className="space-y-4 rounded-lg border border-line bg-page p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold">{isReply ? 'Your reply' : 'Your email'}</h3>
-        <button type="button" className="btn-quiet" onClick={() => void write()} disabled={busy}>
-          <RefreshCw className={`size-4 ${busy ? 'animate-spin' : ''}`} aria-hidden />
-          {busy ? 'Writing…' : 'Write another'}
-        </button>
+        <h3 className="font-bold">{isReply ? 'Your reply' : isNote ? 'Your LinkedIn message' : 'Your email'}</h3>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-quiet" onClick={() => void write(isNote)} disabled={busy !== null}>
+            <RefreshCw className={`size-4 ${busy ? 'animate-spin' : ''}`} aria-hidden />
+            {busy ? 'Writing…' : 'Write another'}
+          </button>
+          {(profile || isNote) && (
+            <button type="button" className="btn-quiet" onClick={() => void write(!isNote)} disabled={busy !== null}>
+              {isNote ? 'Email instead' : 'LinkedIn instead'}
+            </button>
+          )}
+        </div>
       </div>
-      {!isReply && (
+      {!isReply && !isNote && (
         <>
           <label className="block text-sm font-semibold">
             To
@@ -120,15 +144,15 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
         <textarea
           className="field mt-1 field-sizing-content min-h-28 text-base leading-relaxed font-normal"
           value={message.body}
-          maxLength={5000}
+          maxLength={isNote ? 300 : 5000}
           onChange={(event) => edit({ body: event.target.value })}
           onBlur={save}
         />
       </label>
       <div className="flex flex-wrap gap-2.5">
-        <a className="btn" href={isReply ? customer.proofs[0]?.url : gmail} target="_blank" rel="noreferrer">
+        <a className="btn" href={isReply ? customer.proofs[0]?.url : isNote ? (profile ?? '') : gmail} target="_blank" rel="noreferrer">
           <ExternalLink className="size-4" aria-hidden />
-          {isReply ? 'Open the thread' : 'Open in Gmail'}
+          {isReply ? 'Open the thread' : isNote ? 'Open their profile' : 'Open in Gmail'}
         </a>
         <button type="button" className="btn-quiet" onClick={() => void copy()}>
           {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
@@ -142,6 +166,11 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
           {message.status === 'draft' ? 'Mark as sent' : 'Mark as not sent'}
         </button>
       </div>
+      {isNote && (
+        <p className="text-sm text-soft">
+          {message.body.length} of 300 characters. Some free LinkedIn accounts allow only 200 in an invitation.
+        </p>
+      )}
       <p className="text-sm text-soft">Findaly never sends anything. You check it and send it yourself.</p>
       <Alert text={error} />
     </section>

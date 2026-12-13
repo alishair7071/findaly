@@ -78,9 +78,11 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
    product for. Some places are always kept for the small, new companies that only the web search finds. With fewer than 10 good companies, it searches once more from other angles, if time and credits allow.
 6. **Rank them.** Fixed points, so the order can always be explained: hiring 40, uses a competitor 30, public complaint 25,
    web search 10. A second source adds 30, and the fit adds up to 50.
-7. **Find who to contact.** Findaly reads the company's team and contact pages for the right person, their role and a public
-   email. If the website names nobody, Olostep searches for the founder. The name always links to the page it came from.
-8. **Write the message,** only when the founder clicks. Companies get an email, and people who asked in public get a reply.
+7. **Find who to contact.** Findaly reads the company's team and contact pages for the right person, their role, a published
+   email, a phone number, LinkedIn and X. If the website names nobody, Olostep searches for the founder. Names and emails link
+   to the page they came from. A **Find email** button runs one more Olostep search when a company hides its address.
+8. **Write the message,** only when the founder clicks. Companies get an email or a short LinkedIn message, and
+   people who asked in public get a reply.
    The founder edits it and sends it from their own Gmail. **Findaly never sends anything by itself.**
 
 ## Where Olostep is used
@@ -99,7 +101,7 @@ day a job was posted comes from the job board's own free public feed, because th
 | Public complaints | Reddit and Hacker News only | The Hacker News threads | [`publicComplaints.ts`](server/src/pipeline/sources/publicComplaints.ts) |
 | Web search | The kinds of company that buy | "Top 10" style lists that name many companies | [`webSearch.ts`](server/src/pipeline/sources/webSearch.ts) |
 | Research | | Each company's own website | [`researchCustomers.ts`](server/src/pipeline/researchCustomers.ts) |
-| Who to contact | The founder, if the company's website names nobody | Its team and contact pages | [`findContacts.ts`](server/src/pipeline/findContacts.ts) |
+| Who to contact | The founder, if the company's website names nobody. A published email, on request | Its team, contact, support and legal pages | [`findContacts.ts`](server/src/pipeline/findContacts.ts) |
 
 All of these go through one small file, [`server/src/services/olostep.ts`](server/src/services/olostep.ts), which uses the
 official `olostep` SDK. It also keeps the search fast and the cost under control:
@@ -122,7 +124,8 @@ official `olostep` SDK. It also keeps the search fast and the cost under control
 - A contact is shown only when the full name and the role stand next to each other on a public page.
 - Shop and newsletter lines, such as "Sign up for new drops", are never accepted as proof.
 - Forum posts known to be older than a year are skipped.
-- Email addresses are shown only when the company publishes them on its own site. They are never guessed.
+- Emails are shown only when they are published on a public page, with a link to it. They are never guessed, and sites that
+  sell guessed addresses are ignored.
 - A message with a number that is not in the evidence is refused and written again.
 - Public replies must say openly that the founder makes the product.
 - Text from websites is treated as data, so instructions hidden in a page are not followed.
@@ -165,6 +168,7 @@ findaly/
 │   │   │   ├── researchCustomers.ts Step 5
 │   │   │   ├── postDate.ts          When a job or a thread was posted
 │   │   │   ├── findContacts.ts      Step 7
+│   │   │   ├── contactDetails.ts    Step 7: emails, phones and profiles on a page
 │   │   │   └── writeMessage.ts      Step 8
 │   │   ├── services/
 │   │   │   ├── olostep.ts           Every Olostep request and the credit budget

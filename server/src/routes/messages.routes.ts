@@ -31,14 +31,16 @@ const writing = rateLimit({
 });
 
 messageRoutes.post<Params>('/', writing, async (req, res) => {
-  const { previous } = z.object({ previous: z.string().max(5000).nullish() }).parse(req.body ?? {});
+  const { previous, linkedin } = z
+    .object({ previous: z.string().max(5000).nullish(), linkedin: z.boolean().default(false) })
+    .parse(req.body ?? {});
   const run = await findRun(req);
   const customer = customerOf(run, req.params.customerId);
   if (!run.product) throw new HttpError(409, 'Wait until the search has finished.');
   const profile = run.founderId ? await getProfile(run.founderId) : null;
   let message: Message;
   try {
-    message = await writeMessage(customer, run.product, profile, previous ?? null, run.usage.llm);
+    message = await writeMessage(customer, run.product, profile, previous ?? null, run.usage.llm, linkedin);
   } catch (error) {
     console.error('Message not written:', error);
     throw new HttpError(503, 'The message could not be written right now. Please try again in a minute.');
@@ -47,7 +49,12 @@ messageRoutes.post<Params>('/', writing, async (req, res) => {
   if (!isDemo(run)) {
     customer.message = message;
     if (run.founderId) await saveMessage(customer.id, run.founderId, message);
-    else await saveGuestChange(run);
+    else {
+      // A guest's search is saved as a whole, so a contact found during the writing must be read again first.
+      const latest = await findRun(req);
+      customerOf(latest, customer.id).message = message;
+      await saveGuestChange(latest);
+    }
   }
   res.json(message);
 });
