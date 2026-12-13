@@ -3,8 +3,8 @@
 **Find your next customers, with proof.**
 
 Tell Findaly what you sell. It searches the live web with [Olostep](https://www.olostep.com), finds companies that need
-your product, and shows the exact words that prove it, with a link to the page. Then it writes an outreach
-message from that proof.
+your product, and shows the exact words that prove it, with a link to the page. Then it finds the right person to contact
+and writes an outreach message from that proof.
 
 Built for the *Agents at Work* hackathon by Olostep and Dev Weekends.
 
@@ -28,29 +28,30 @@ Findaly does this research in about 3 minutes, and every result comes with evide
 
 ![The results of a real search for Olostep](docs/results.png)
 
-We gave Findaly one thing: `olostep.com`. It found 5 competitors and 57 possible customers, and recommended 19 of
-them. Four of those, one from each source:
+We gave Findaly one thing: `olostep.com`. It found 5 competitors and 61 possible customers, and recommended 23 of
+them. For 16 of those it also matched the website, and all 16 can be contacted: 11 publish an email, and for 9 it names the
+right person. Four of the 23, one from each source:
 
 | Customer | Found in | The proof, word for word |
 |---|---|---|
-| [Credal](https://credal.com) | Firecrawl's customer page | "We scrape more than 6M URLs a month for our users' agents without any web scraping code." |
-| [Adthena](https://adthena.com) | Its own job post | "you will design, build, and operate large-scale, resilient web scraping systems" |
+| [Credal](https://credal.ai) | Firecrawl's customer page | "We scrape more than 6M URLs a month for our users' agents without any web scraping code." |
+| [Nascent](https://nascentmarkets.xyz) | [Its own job post](https://jobs.ashbyhq.com/nascent/08f07bcf-1646-4c87-830d-6d2f1f4cd615) | "building and operating the web scraping and data acquisition infrastructure that runs 24/7" |
 | A developer on Hacker News | [A public thread](https://news.ycombinator.com/item?id=47578663) | "I was paying about $190/month for Firecrawl. It worked, but it was expensive and felt half baked." |
 | [Jottler](https://jottler.co) | Web search, then its own website | "Every article is built on real data from 14+ crawled sources" |
 
-One click on Credal wrote this email. Every fact in it comes from the proof or the product's own website:
+Findaly found that Credal's CEO is Ravin Thambapillai, on [its team page](https://credal.ai/team). One click then wrote this
+email from the proof:
 
-> **Web data for Credal's users' agents**
+> **Scraping 6M URLs a month for agents**
 >
-> Hi Credal team,
+> Hi Ravin,
 >
-> On Firecrawl's site, you say you scrape more than 6M URLs a month for your users' agents without any web scraping
-> code. Your own site says you connect every system and data source.
+> On Firecrawl's site, you say Credal scrapes more than 6M URLs a month for users' agents without any web scraping code.
 >
-> Olostep's web data API lets agents search, scrape, crawl and structure web data into clean, LLM-ready output for your
-> users' agents.
+> Olostep is a web data API that lets AI agents search, scrape, crawl and structure data from the web, and it is built for
+> clean, LLM-ready data at that scale.
 >
-> Would it be useful to see how it works?
+> Would it be worth a short look at how it could fit your agents?
 
 The whole search is saved in [`server/demo/search.json`](server/demo/search.json) and opens from the start page of the app.
 
@@ -75,21 +76,21 @@ The whole search is saved in [`server/demo/search.json`](server/demo/search.json
 4. **Clean the list.** Code joins repeats and removes competitors and existing customers. An LLM removes famous giants and
    companies with no clear need. Every removed name keeps its reason, and the founder can put it back.
 5. **Research the best ones.** Findaly reads each company's own website to see what it does and what it would use the
-   product for. Some places are always kept for the small, new companies that only the web search finds. With fewer than 10 good companies, it searches once more from other angles, if time and credits allow.
+   product for. Some places are always kept for the small, new companies that only the web search finds. With fewer than 10
+   good companies, it searches once more from other angles, if time and credits allow.
 6. **Rank them.** Fixed points, so the order can always be explained: hiring 40, uses a competitor 30, public complaint 25,
    web search 10. A second source adds 30, and the fit adds up to 50.
 7. **Find who to contact.** Findaly reads the company's team and contact pages for the right person, their role, a published
    email, a phone number, LinkedIn and X. If the website names nobody, Olostep searches for the founder. Names and emails link
    to the page they came from. A **Find email** button runs one more Olostep search when a company hides its address.
-8. **Write the message,** only when the founder clicks. Companies get an email or a short LinkedIn message, and
-   people who asked in public get a reply.
-   The founder edits it and sends it from their own Gmail. **Findaly never sends anything by itself.**
+8. **Write the message,** only when the founder clicks. Companies get an email or a short LinkedIn message, and people who
+   asked in public get a reply. The founder edits it and sends it from their own account. **Findaly never sends anything by itself.**
 
 ## Where Olostep is used
 
-**Olostep finds and reads every web page in Findaly.** Without it, the app has nothing to read. (One small exception: the
-day a job was posted comes from the job board's own free public feed, because the job page does not show it.) Two endpoints do the work:
-**Search** finds pages, and **Scrape** turns each page into clean markdown for the LLM.
+**Olostep finds and reads every web page in Findaly.** Without it, the app has nothing to read. Two endpoints do the work:
+**Search** finds pages, and **Scrape** turns each page into clean markdown for the LLM. (One small exception: the day a job was
+posted comes from the job board's own free public feed, because the job page does not show it.)
 
 | Step | Olostep Search | Olostep Scrape | Code |
 |---|---|---|---|
@@ -136,7 +137,8 @@ official `olostep` SDK. It also keeps the search fast and the cost under control
 
 - **Find customers:** start a search and watch every step.
 - **Results:** customers with their proof, competitors and who uses them, your product, and every name that was left out
-  with the reason. Job posts and Hacker News posts show how old they are, and one click exports everything to a spreadsheet.
+  with the reason. Job posts and Hacker News posts show how old they are.
+- **Export list:** one click downloads all customers with their proof and contact details, for Excel or Google Sheets.
 - **My searches:** every saved search, with the messages that are waiting, sent and answered.
 - **Outreach:** all messages in one list, so the founder knows who to follow up with.
 - **Profile:** the name, role and product that Findaly uses to sign messages.
@@ -181,7 +183,7 @@ findaly/
 │   ├── demo/                        The saved example
 │   ├── scripts/                     Records a new example
 │   ├── supabase/migrations/         Database tables and access rules
-│   └── tests/                       48 tests, including a whole guest search
+│   └── tests/                       57 tests, including a whole guest search
 └── client/                          The web app: React, Vite, Tailwind
     └── src/
         ├── pages/                   One file per screen
@@ -237,6 +239,7 @@ run the files in `server/supabase/migrations` in order, and add the Supabase key
 
 ## Known limits
 
+- Many founders do not publish their own email. Then Findaly shows the company's email, contact page or LinkedIn instead.
 - Olostep opens Reddit pages only with special approval, so for Reddit we use the text that its search returns.
 - A company whose website could not be matched is shown without one, and gets fewer points.
 - Results are weaker when the main LLM reaches its limit, because lighter models take over.
