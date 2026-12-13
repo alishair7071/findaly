@@ -97,9 +97,9 @@ export function MessageEditor({ searchId, customer, onChange }: Props) {
   })}`;
 
   return (
-    <section className="space-y-4 rounded-lg border border-line bg-page p-4 sm:p-5">
+    <section className="space-y-4 rounded-2xl border border-line bg-page p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold">{isReply ? 'Your reply' : isNote ? 'Your LinkedIn message' : 'Your email'}</h3>
+        <h3 className="text-lg font-bold">{isReply ? 'Your reply' : isNote ? 'Your LinkedIn message' : 'Your email'}</h3>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-quiet" onClick={() => void write(isNote)} disabled={busy !== null}>
             <RefreshCw className={`size-4 ${busy ? 'animate-spin' : ''}`} aria-hidden />

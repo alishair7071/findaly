@@ -55,11 +55,11 @@ export function SearchBox({ initial = '', button, onSearch, onDescribe }: Props)
   return (
     <div>
       <form onSubmit={submit}>
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+        <div className="flex flex-col gap-2.5 rounded-2xl sm:flex-row sm:border sm:border-line sm:bg-white sm:p-2 sm:shadow-lift sm:focus-within:border-brand">
           <label className="min-w-0 flex-1">
             <span className="sr-only">Your product's website or name</span>
             <input
-              className="field py-3.5 text-lg"
+              className="field py-3.5 text-lg sm:border-transparent sm:outline-none sm:hover:border-transparent"
               placeholder="yourproduct.com or just its name"
               autoCapitalize="none"
               spellCheck={false}

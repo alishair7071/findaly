@@ -27,8 +27,8 @@ export function CustomerRow({ customer, isPicked, onPick }: Props) {
         type="button"
         aria-pressed={isPicked}
         onClick={onPick}
-        className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
-          isPicked ? 'lg:bg-tint' : 'hover:bg-page'
+        className={`flex w-full items-start gap-3 px-5 py-3.5 text-left transition-colors ${
+          isPicked ? 'lg:bg-tint lg:shadow-[inset_4px_0_0_var(--color-brand)]' : 'hover:bg-page'
         }`}
       >
         <span className="min-w-0 flex-1">
@@ -37,7 +37,7 @@ export function CustomerRow({ customer, isPicked, onPick }: Props) {
         </span>
         <span className="text-right text-sm leading-6 font-semibold whitespace-nowrap">
           {customer.rank !== null && customer.rank <= BEST && (
-            <span className="block rounded bg-mark px-1.5">Best match</span>
+            <span className="marker">Best match</span>
           )}
           {customer.message && <span className="block text-brand">{STATUS[customer.message.status]}</span>}
         </span>

@@ -36,7 +36,7 @@ export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose
 
   // Choosing a customer far down the list must not leave its details above the screen.
   useEffect(() => {
-    if (pickedId && (details.current?.getBoundingClientRect().top ?? 0) < 0) details.current?.scrollIntoView();
+    if (pickedId && (details.current?.getBoundingClientRect().top ?? 0) < 65) details.current?.scrollIntoView();
   }, [pickedId, isOpen]);
 
   if (!picked) {
@@ -50,13 +50,13 @@ export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div
-        className={`card divide-y divide-line overflow-hidden lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto ${
+        className={`card divide-y divide-line overflow-hidden lg:sticky lg:top-22 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${
           isOpen ? 'max-lg:hidden' : ''
         }`}
       >
         {groups.map(({ title, members }) => (
           <section key={title}>
-            <h2 className="flex justify-between gap-3 border-b border-line bg-page px-4 py-2.5 text-sm font-semibold">
+            <h2 className="flex justify-between gap-3 border-b border-line bg-page px-5 py-2.5 text-sm font-semibold">
               {title}
               <span className="font-normal text-soft">{members.length}</span>
             </h2>
@@ -76,7 +76,7 @@ export function CustomersTab({ run, customers, pickedId, isOpen, onPick, onClose
       <article
         ref={details}
         aria-label="Customer details"
-        className={`card scroll-mt-4 p-5 sm:p-7 ${isOpen ? '' : 'max-lg:hidden'}`}
+        className={`card scroll-mt-22 p-5 sm:p-7 ${isOpen ? '' : 'max-lg:hidden'}`}
       >
         <button type="button" className="text-link mb-3 flex min-h-11 items-center gap-1.5 lg:hidden" onClick={onClose}>
           <ArrowLeft className="size-4" aria-hidden />

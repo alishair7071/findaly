@@ -74,13 +74,13 @@ export function LoginPage({ user, next }: { user: User | null; next: string | nu
     });
 
   return (
-    <div className="mx-auto grid max-w-4xl items-center gap-12 py-6 sm:py-10 lg:grid-cols-2">
+    <div className="grid items-center gap-x-16 gap-y-12 py-4 sm:py-10 lg:grid-cols-[6fr_5fr]">
       <section className="max-lg:order-last">
-        <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">Keep the customers you find</h1>
-        <ul className="mt-6 space-y-3.5">
+        <h1 className="title">Keep the customers <span className="marker marker-draw">you find</span></h1>
+        <ul className="mt-8 space-y-4 text-lg">
           {REASONS.map((reason) => (
             <li key={reason} className="flex gap-3">
-              <CircleCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+              <CircleCheck className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               {reason}
             </li>
           ))}
@@ -90,8 +90,8 @@ export function LoginPage({ user, next }: { user: User | null; next: string | nu
         </Link>
       </section>
 
-      <section className="card p-6 sm:p-7">
-        <h2 className="mb-5 text-xl font-bold">{isNew ? 'Create your account' : 'Log in'}</h2>
+      <section className="card p-6 shadow-lift sm:p-8">
+        <h2 className="mb-6 text-2xl font-bold">{isNew ? 'Create your account' : 'Log in'}</h2>
         {hasGoogle && (
           <>
             <button type="button" className="btn-quiet w-full" disabled={busy} onClick={google}>

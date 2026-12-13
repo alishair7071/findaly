@@ -24,7 +24,7 @@ export function StartForm({ website, details = null, button = 'Find customers', 
       <div
         role="group"
         aria-label="How to start"
-        className="mb-4 inline-flex rounded-lg border border-line bg-white p-1"
+        className="mb-4 inline-flex rounded-2xl border border-line bg-white p-1"
       >
         {(Object.keys(WAYS) as (keyof typeof WAYS)[]).map((key) => (
           <button
@@ -32,7 +32,7 @@ export function StartForm({ website, details = null, button = 'Find customers', 
             type="button"
             aria-pressed={key === way}
             onClick={() => setWay(key)}
-            className={`min-h-11 rounded-md px-4 font-semibold transition-colors ${
+            className={`min-h-11 rounded-xl px-4 font-semibold transition-colors ${
               key === way ? 'bg-tint text-brand' : 'text-soft hover:text-ink'
             }`}
           >

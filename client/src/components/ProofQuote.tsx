@@ -55,9 +55,9 @@ export function ProofQuote({ label, quote, url, date, name }: Props) {
         </a>
         {age && <span className="font-semibold text-ink">, posted {age}</span>}
       </p>
-      <blockquote className="mt-1 text-base leading-relaxed break-words">
+      <blockquote className="mt-1.5 text-lg leading-relaxed break-words">
         <span className="text-soft">{quote.slice(0, from)}</span>
-        <mark className="box-decoration-clone bg-mark px-1 py-0.5 text-ink">{quote.slice(from, to)}</mark>
+        <mark className="marker marker-draw">{quote.slice(from, to)}</mark>
         <span className="text-soft">{quote.slice(to)}</span>
       </blockquote>
     </div>

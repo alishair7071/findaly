@@ -1,21 +1,35 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
 
 @theme {
-  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --color-page: #f4f7f6;
-  --color-ink: #12211d;
-  --color-soft: #55665f;
-  --color-line: #d9e2de;
+  --font-sans: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --color-page: #f3f7f4;
+  --color-ink: #0e1f1a;
+  --color-soft: #51635b;
+  --color-line: #d8e3dd;
   --color-brand: #0f5c4a;
   --color-brand-dark: #0a4436;
-  --color-mark: #ffe9ad;
-  --color-tint: #e6f0ec;
+  /** The dark sections. */
+  --color-deep: #08281f;
+  --color-deep-line: #1d4438;
+  --color-deep-soft: #a9c6bb;
+  --color-mark: #ffe38a;
+  --color-tint: #e2efe8;
   --color-bad: #a3322a;
+  --shadow-lift: 0 1px 2px rgb(8 40 31 / 0.05), 0 18px 40px -18px rgb(8 40 31 / 0.28);
 }
 
 @layer base {
+  html {
+    @apply scroll-smooth;
+  }
   body {
     @apply bg-page text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
   }
   button,
   summary {
@@ -24,6 +38,9 @@
   button:disabled {
     cursor: not-allowed;
   }
+  ::selection {
+    @apply bg-mark text-ink;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
   }
@@ -31,25 +48,86 @@
 
 @layer components {
   .card {
-    @apply rounded-xl border border-line bg-white;
+    @apply rounded-2xl border border-line bg-white;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4.5 py-2 font-semibold text-white transition hover:bg-brand-dark active:translate-y-px disabled:opacity-60;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 font-medium transition-colors hover:border-brand disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 font-medium transition hover:border-brand hover:text-brand active:translate-y-px disabled:opacity-60;
   }
   .text-link {
     @apply font-semibold text-brand hover:underline;
   }
   .field {
-    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 placeholder:text-soft/70;
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 transition-colors placeholder:text-soft/80 hover:border-brand/50;
+  }
+  /** Large titles of the start page. */
+  .title {
+    @apply text-3xl leading-[1.1] font-bold tracking-[-0.03em] text-balance sm:text-5xl sm:leading-[1.08];
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .on-dark :focus-visible {
+    @apply outline-mark;
+  }
+
+  /** A highlighter pen. Alone it is a finished mark, and the classes below draw it. */
+  .marker {
+    @apply box-decoration-clone px-[0.14em] text-ink;
+    background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 0 / 100% 100%;
+  }
+  /** Draws the mark once, when the page opens. Set --wait to start later. */
+  .marker-draw {
+    animation: mark 0.8s cubic-bezier(0.6, 0, 0.2, 1) var(--wait, 0.3s) backwards;
+  }
+  /** Lines of a page that Findaly reads, used behind the dark sections. */
+  .ruled {
+    background-image: repeating-linear-gradient(rgb(255 255 255 / 0.045) 0 1px, transparent 1px 30px);
+  }
+}
+
+/** Where the browser can do it, these marks are drawn while the visitor scrolls. */
+@supports (animation-timeline: view()) {
+  .marker-scroll {
+    animation: mark linear both;
+    animation-timeline: view();
+    animation-range: cover 12% cover 38%;
+  }
+}
+
+@keyframes mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/** The pen that moves over the lines while a search runs. */
+@keyframes read {
+  0% {
+    transform: scaleX(0);
+  }
+  12%,
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0s !important;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition-duration: 0s !important;
   }
 }

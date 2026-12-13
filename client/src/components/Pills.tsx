@@ -15,7 +15,7 @@ export function Pills<Key extends string>({ label, options, value, onPick }: Pro
           type="button"
           aria-pressed={option.key === value}
           onClick={() => onPick(option.key)}
-          className={`min-h-11 rounded-full border px-4 font-medium transition-colors ${
+          className={`min-h-11 rounded-xl border px-4 font-medium transition-colors ${
             option.key === value ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand'
           }`}
         >

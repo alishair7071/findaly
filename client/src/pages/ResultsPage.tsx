@@ -2,7 +2,7 @@ import type { User } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import { Alert } from '../components/Alert';
 import { ResultsView } from '../components/results/ResultsView';
-import { ProgressCard } from '../components/SearchCard';
+import { ProgressCard } from '../components/ProgressCard';
 import { go, Link } from '../lib/navigation';
 import { useSearch } from '../lib/useSearch';
 import { summaryOf } from '../lib/useSearches';
@@ -49,9 +49,7 @@ export function ResultsPage({ searchId, user }: { searchId: string; user: User |
   }
   if (run.status === 'running') {
     return (
-      <div className="mx-auto max-w-3xl py-6">
-        <ProgressCard search={summaryOf(run)} busy={stopping} onStop={() => void stop()} />
-      </div>
+      <ProgressCard search={summaryOf(run)} busy={stopping} onStop={() => void stop()} />
     );
   }
   return <ResultsView run={run} setRun={setRun} error={error} change={change} onSave={save} />;

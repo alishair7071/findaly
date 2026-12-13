@@ -1,10 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-import { dayOf, hostOf, progressOf, startOf, titleOf } from '../lib/format';
+import { dayOf, hostOf, startOf, titleOf } from '../lib/format';
 import { Link } from '../lib/navigation';
 import type { SearchSummary, Start } from '../types';
-import { ProgressBar } from './ProgressBar';
-import { Steps } from './Steps';
+import { ProgressCard } from './ProgressCard';
 
 interface Props {
   search: SearchSummary;
@@ -52,19 +51,23 @@ export function SearchCard({ search, busy, onStop, onAgain, onRemove, manage = f
     search.replied > 0 && `${search.replied} replied`,
   ].filter(Boolean);
   return (
-    <article className="card flex flex-col transition-colors hover:border-brand">
-      <Link to={`/s/${search.id}`} className="group flex flex-1 items-center justify-between gap-4 rounded-xl p-5">
+    <article className="card flex flex-col transition hover:border-brand hover:shadow-lift">
+      <Link to={`/s/${search.id}`} className="group flex flex-1 items-center justify-between gap-4 rounded-2xl p-5">
         <div className="min-w-0 self-start">
-          <h3 className="text-lg font-bold break-words group-hover:text-brand">{name}</h3>
+          <h3 className="text-xl font-bold break-words group-hover:text-brand">{name}</h3>
           <p className="text-sm break-words text-soft">{about}</p>
-          <p className="mt-3 font-semibold">
-            {search.customers === 0
-              ? 'No customers found'
-              : `${search.customers} ${search.customers === 1 ? 'customer' : 'customers'}`}
+          <p className="mt-4 font-semibold">
+            {search.customers === 0 ? (
+              'No customers found'
+            ) : (
+              <span className="marker">
+                {search.customers} {search.customers === 1 ? 'customer' : 'customers'}
+              </span>
+            )}
           </p>
           {messages.length > 0 && <p className="text-sm text-soft">{messages.join(', ')}</p>}
         </div>
-        <ArrowRight className="size-5 shrink-0 text-brand" aria-hidden />
+        <ArrowRight className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-1" aria-hidden />
       </Link>
       {manage && (
         <div className="flex flex-wrap gap-2 border-t border-line px-5 py-3">
@@ -101,32 +104,5 @@ function DeleteButton({ name, busy, onDelete }: { name: string; busy: boolean; o
         Keep it
       </button>
     </>
-  );
-}
-
-/** What is done and what Findaly is doing now. Results stay hidden until they are checked. */
-export function ProgressCard({ search, busy, onStop }: Pick<Props, 'search' | 'busy' | 'onStop'>) {
-  const name = search.name ?? titleOf(search);
-  const { percent, now } = progressOf(search.steps);
-  return (
-    <article className="card col-span-full p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-[1_1_16rem]">
-          <h3 className="text-lg font-bold break-words">Finding customers for {name}</h3>
-          <p className="text-soft">This takes about 3 minutes. You can leave this page and come back.</p>
-        </div>
-        <button type="button" className="btn-quiet" disabled={busy} onClick={() => onStop(search.id)}>
-          Stop
-          <span className="sr-only"> the search for {name}</span>
-        </button>
-      </div>
-      <div className="my-5">
-        <ProgressBar percent={percent} label={`Progress for ${name}`} />
-      </div>
-      <p role="status" className="sr-only">
-        {now}
-      </p>
-      <Steps steps={search.steps} wide />
-    </article>
   );
 }

@@ -1,5 +1,6 @@
 import type { User } from '@supabase/supabase-js';
 import { useEffect, useState, type ComponentType } from 'react';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { supabase } from './lib/api';
 import { HomePage } from './pages/HomePage';
@@ -29,15 +30,10 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header path={path} user={user} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <main className="flex-1">
         <Page path={path} user={user} />
       </main>
-      <footer className="px-4 py-6 text-center text-sm text-soft">
-        Web data by{' '}
-        <a className="underline hover:text-brand" href="https://www.olostep.com" target="_blank" rel="noreferrer">
-          Olostep
-        </a>
-      </footer>
+      <Footer />
     </div>
   );
 }
@@ -51,14 +47,18 @@ const PRIVATE: Record<string, ComponentType<{ user: User }> | undefined> = {
 
 function Page({ path, user }: { path: string; user: User | null | undefined }) {
   const Private = PRIVATE[path];
-  if (Private || path === '/login') {
-    if (user === undefined) return null;
-    return Private && user ? (
-      <Private key={user.id} user={user} />
-    ) : (
-      <LoginPage user={user} next={Private ? path : null} />
-    );
-  }
-  const searchId = path.match(/^\/s\/([\w-]+)$/)?.[1] ?? null;
-  return searchId ? <ResultsPage key={searchId} searchId={searchId} user={user} /> : <HomePage user={user} />;
+  const searchId = path.match(/^\/s\/([\w-]+)$/)?.[1];
+  if (!Private && !searchId && path !== '/login') return <HomePage user={user} />;
+  if (user === undefined && !searchId) return null;
+  return (
+    <div className="wrap py-8 sm:py-10">
+      {searchId ? (
+        <ResultsPage key={searchId} searchId={searchId} user={user} />
+      ) : Private && user ? (
+        <Private key={user.id} user={user} />
+      ) : (
+        <LoginPage user={user ?? null} next={Private ? path : null} />
+      )}
+    </div>
+  );
 }

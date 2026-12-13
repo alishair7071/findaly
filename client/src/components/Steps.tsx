@@ -8,15 +8,9 @@ const ICON = {
   failed: <CircleX className="size-5 text-bad" aria-label="Did not work" />,
 };
 
-interface Props {
-  steps: Step[];
-  /** Two columns where there is room. */
-  wide?: boolean;
-}
-
-export function Steps({ steps, wide = false }: Props) {
+export function Steps({ steps }: { steps: Step[] }) {
   return (
-    <ol className={`grid gap-x-8 gap-y-4 ${wide ? 'sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5' : ''}`}>
+    <ol className="grid gap-4">
       {steps.map((step) => (
         <li key={step.key} className="flex items-start gap-3">
           <span className="mt-0.5 shrink-0">{ICON[step.status]}</span>

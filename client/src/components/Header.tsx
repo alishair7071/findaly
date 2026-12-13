@@ -14,16 +14,16 @@ export function Header({ path, user }: { path: string; user: User | null | undef
   const [open, setOpen] = useState(false);
   const isHere = (page: string) => page === path || (page === '/' && path.startsWith('/s/'));
   const look = (page: string) =>
-    `flex min-h-11 items-center gap-2 rounded-lg px-3.5 transition-colors ${
+    `flex min-h-11 items-center gap-2 rounded-xl px-3.5 transition-colors ${
       isHere(page) ? 'bg-tint font-semibold text-brand' : 'font-medium text-soft hover:text-ink'
     }`;
   const close = () => setOpen(false);
 
   return (
-    <header className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 py-2.5">
-        <Link to="/" onGo={close} className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
-          <img src="/icon.svg" alt="" className="size-7" />
+    <header className="sticky top-0 z-20 border-b border-line bg-white">
+      <div className="wrap flex flex-wrap items-center gap-x-8 py-2.5">
+        <Link to="/" onGo={close} className="flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
+          <img src="/icon.svg" alt="" className="size-8" />
           Findaly
         </Link>
         {/* Without a database there is nothing to save, so there is only one page. */}

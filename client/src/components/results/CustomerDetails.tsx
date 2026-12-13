@@ -26,7 +26,7 @@ export function CustomerDetails({ run, customer, onChange, onRemove }: Props) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-[1_1_16rem]">
-          <h2 className="text-2xl font-bold break-words">{name}</h2>
+          <h2 className="text-3xl font-bold break-words">{name}</h2>
           {what && <p className="mt-1 text-soft">{what}</p>}
           {website && (
             <a href={website} target="_blank" rel="noreferrer" className="text-link mt-1 inline-block">
@@ -42,12 +42,12 @@ export function CustomerDetails({ run, customer, onChange, onRemove }: Props) {
       </div>
 
       <section>
-        <h3 className="font-bold">Why they are a good fit</h3>
+        <h3 className="text-lg font-bold">Why they are a good fit</h3>
         <p className="mt-1">{why}</p>
       </section>
 
       <section>
-        <h3 className="mb-2 font-bold">The proof</h3>
+        <h3 className="mb-2 text-lg font-bold">The proof</h3>
         <div className="space-y-4">
           {bestFirst(proofs)
             .slice(0, 3)

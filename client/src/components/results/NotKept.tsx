@@ -45,7 +45,7 @@ function Names({ title, text, button, customers, noteOf, onKeep }: NamesProps) {
   if (customers.length === 0) return null;
   return (
     <section className="card p-5 sm:p-6">
-      <h2 className="text-lg font-bold">
+      <h2 className="text-xl font-bold">
         {title} <span className="font-normal text-soft">{customers.length}</span>
       </h2>
       <p className="mt-1 text-soft">{text}</p>

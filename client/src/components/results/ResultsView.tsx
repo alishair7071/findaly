@@ -83,14 +83,14 @@ export function ResultsView({ run, setRun, error, change, onSave }: Props) {
           </div>
         )}
 
-        <div role="group" aria-label="What to show" className="flex flex-wrap gap-x-7 border-b border-line">
+        <div role="group" aria-label="What to show" className="flex gap-x-7 overflow-x-auto border-b border-line whitespace-nowrap">
           {tabs.map(([key, label, count]) => (
             <button
               key={key}
               type="button"
               aria-pressed={key === tab}
               onClick={() => setTab(key)}
-              className={`min-h-11 border-b-3 font-semibold ${
+              className={`min-h-12 border-b-3 text-lg font-semibold ${
                 key === tab ? 'border-brand text-brand' : 'border-transparent text-soft hover:text-ink'
               }`}
             >

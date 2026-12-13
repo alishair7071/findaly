@@ -60,7 +60,7 @@ export function ContactSection({ searchId, customer, canLook, onChange }: Props)
 
   return (
     <section className="space-y-3">
-      <h3 className="font-bold">Who to contact</h3>
+      <h3 className="text-lg font-bold">Who to contact</h3>
       {contact && (
         <div>
           <p className="break-words">

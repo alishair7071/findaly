@@ -68,7 +68,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
       <form onSubmit={save} className="space-y-6">
         {SECTIONS.map(({ title, fields }) => (
           <section key={title} className="card p-5 sm:p-6">
-            <h2 className="text-lg font-bold">{title}</h2>
+            <h2 className="text-xl font-bold">{title}</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.map(({ key, label, hint, autoComplete }) => (
                 <label key={key} className="block text-sm font-semibold">
@@ -105,14 +105,14 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
       <div className="space-y-6">
         <section className="card p-5 sm:p-6">
-          <h2 className="text-lg font-bold">How your emails end</h2>
-          <p className="mt-3 rounded-lg bg-page p-4 leading-relaxed break-words whitespace-pre-line">
+          <h2 className="text-xl font-bold">How your emails end</h2>
+          <p className="mt-3 rounded-xl bg-page p-4 leading-relaxed break-words whitespace-pre-line">
             {`Best,\n${form.name || 'Your name'}\n${[form.role, form.company || 'Your product'].filter(Boolean).join(', ')}\n${form.website || 'yourproduct.com'}`}
           </p>
         </section>
         <section className="card p-5 sm:p-6">
           <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-bold">Searches today</h2>
+            <h2 className="text-xl font-bold">Searches today</h2>
             <p className="font-semibold">
               {used} of {limit}
             </p>
@@ -120,7 +120,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
           <ProgressBar percent={Math.min(100, Math.round((used / limit) * 100))} label="Searches used today" />
         </section>
         <section className="card p-5 sm:p-6">
-          <h2 className="text-lg font-bold">Account</h2>
+          <h2 className="text-xl font-bold">Account</h2>
           <p className="mt-1 mb-4 break-words text-soft">{profile.email}</p>
           <button type="button" className="btn-quiet" onClick={() => void supabase?.auth.signOut().then(() => go('/'))}>
             Log out
