@@ -6,6 +6,9 @@ Tell Findaly what you sell. It searches the live web with [Olostep](https://www.
 your product, and shows the exact words that prove it, with a link to the page. Then it finds the right person to contact
 and writes an outreach message from that proof.
 
+**Try it live: [findaly-app.vercel.app](https://findaly-app.vercel.app)**. No login needed. A search takes about 3 minutes, or you can
+[open a finished example](https://findaly-app.vercel.app/s/demo) right away.
+
 Built for the *Agents at Work* hackathon by Olostep and Dev Weekends.
 
 [![Watch the demo: Findaly finds 20 customers for Olostep](docs/demo.png)](https://x.com/ali_shair_swe/status/2131867280711843931)
